@@ -1,0 +1,83 @@
+diff --git a/src/app/(main)/websites/[websiteId]/sessions/SessionsTable.tsx b/src/app/(main)/websites/[websiteId]/sessions/SessionsTable.tsx
+index 56e5f72..09831b6 100644
+--- a/src/app/(main)/websites/[websiteId]/sessions/SessionsTable.tsx
++++ b/src/app/(main)/websites/[websiteId]/sessions/SessionsTable.tsx
+@@ -4,6 +4,7 @@ import { DateDistance } from '@/components/common/DateDistance';
+ import Link from '@/components/common/Link';
+ import { TypeIcon } from '@/components/common/TypeIcon';
+ import { useFormat, useMessages } from '@/components/hooks';
++import { formatShortTime } from '@/lib/format';
+ 
+ export function SessionsTable({
+   websiteId,
+@@ -29,6 +30,15 @@ export function SessionsTable({
+       <DataColumn id="visits" label={t(labels.visits)} width="80px" />
+       <DataColumn id="views" label={t(labels.views)} width="80px" />
+       <DataColumn id="events" label={t(labels.events)} width="80px" />
++      <DataColumn id="totaltime" label={t(labels.duration)} width="100px">
++        {(row: any) => {
++          const secs =
++            row.totaltime != null
++              ? Number(row.totaltime)
++              : (new Date(row.lastAt).getTime() - new Date(row.firstAt).getTime()) / 1000;
++          return formatShortTime(Math.max(0, ~~secs), ['h', 'm', 's'], ' ');
++        }}
++      </DataColumn>
+       <DataColumn id="location" label={t(labels.location)} width="200px">
+         {(row: any) => (
+           <TypeIcon type="country" value={row.country}>
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index d313ba4..723895d 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -13,6 +13,8 @@ const inter = Inter({
+   variable: '--font-inter',
+ });
+ 
++const basePath = process.env.BASE_PATH || '';
++
+ export default function ({ children }) {
+   if (process.env.DISABLE_UI) {
+     return (
+@@ -25,12 +27,12 @@ export default function ({ children }) {
+   return (
+     <html lang="en" className={`${inter.className} ${inter.variable}`}>
+       <head>
+-        <link rel="icon" href="/favicon.ico" />
+-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+-        <link rel="manifest" href="/site.webmanifest" />
+-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
++        <link rel="icon" href={`${basePath}/favicon.ico`} />
++        <link rel="apple-touch-icon" sizes="180x180" href={`${basePath}/apple-touch-icon.png`} />
++        <link rel="icon" type="image/png" sizes="32x32" href={`${basePath}/favicon-32x32.png`} />
++        <link rel="icon" type="image/png" sizes="16x16" href={`${basePath}/favicon-16x16.png`} />
++        <link rel="manifest" href={`${basePath}/site.webmanifest`} />
++        <link rel="mask-icon" href={`${basePath}/safari-pinned-tab.svg`} color="#5bbad5" />
+         <meta name="msapplication-TileColor" content="#da532c" />
+         <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+         <meta name="theme-color" content="#2f2f2f" media="(prefers-color-scheme: dark)" />
+diff --git a/src/queries/sql/sessions/getWebsiteSessions.ts b/src/queries/sql/sessions/getWebsiteSessions.ts
+index 6e41a47..32d0053 100644
+--- a/src/queries/sql/sessions/getWebsiteSessions.ts
++++ b/src/queries/sql/sessions/getWebsiteSessions.ts
+@@ -52,6 +52,18 @@ async function relationalQuery(websiteId: string, filters: QueryFilters) {
+       count(distinct website_event.visit_id) as "visits",
+       sum(case when website_event.event_type = 1 then 1 else 0 end) as "views",
+       sum(case when website_event.event_type = 2 then 1 else 0 end) as "events",
++      (
++        select cast(coalesce(sum(floor(extract(epoch from (v.max_time - v.min_time)))), 0) as integer)
++        from (
++          select min(we.created_at) as min_time, max(we.created_at) as max_time
++          from website_event we
++          where we.website_id = session.website_id
++            and we.session_id = session.session_id
++            and we.event_type not in (2, 5)
++            ${dateQuery.replace(/website_event\./g, 'we.')}
++          group by we.visit_id
++        ) v
++      ) as "totaltime",
+       max(website_event.created_at) as "createdAt"
+     from website_event 
+     ${cohortQuery}
