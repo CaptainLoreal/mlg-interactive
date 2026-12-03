@@ -107,13 +107,27 @@
   <script>
     (function () {
       try { if (navigator.webdriver) return; } catch (e) {}
-      var id = 'f2a5285d-db28-4bc8-af6d-729f35847288';
-      ['script.js', 'recorder.js'].forEach(function (f) {
-        var s = document.createElement('script');
-        s.defer = true;
-        s.src = 'https://www.munichleadership.com/stats/' + f;
-        s.setAttribute('data-website-id', id);
-        document.head.appendChild(s);
+      // Report only after a real input: scrapers that spoof a normal Chrome
+      // load a page and leave within 0 s without touching it, so they never
+      // reach this point. Scroll is deliberately not a trigger (scripts can
+      // scroll); synthetic events (isTrusted false) are ignored.
+      var evts = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown'];
+      var done = false;
+      function start(e) {
+        if (done || (e && e.isTrusted === false)) return;
+        done = true;
+        evts.forEach(function (t) { window.removeEventListener(t, start, true); });
+        var id = 'f2a5285d-db28-4bc8-af6d-729f35847288';
+        ['script.js', 'recorder.js'].forEach(function (f) {
+          var s = document.createElement('script');
+          s.defer = true;
+          s.src = 'https://www.munichleadership.com/stats/' + f;
+          s.setAttribute('data-website-id', id);
+          document.head.appendChild(s);
+        });
+      }
+      evts.forEach(function (t) {
+        window.addEventListener(t, start, { capture: true, passive: true });
       });
     })();
   </script>
