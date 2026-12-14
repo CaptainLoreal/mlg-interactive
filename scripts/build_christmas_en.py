@@ -80,7 +80,7 @@ rep(desc, "Flat illustration of an empty office in winter light. On the left a s
 rep('textLength="38" lengthAdjust="spacingAndGlyphs">Danke!</text>',
     'textLength="40" lengthAdjust="spacingAndGlyphs">Thanks!</text>')
 rep('>Sparring mit MLG durchgeführt</text>', '>Sparring with MLG completed</text>')
-rep('>#vorfreude</text>', '>#anticipation</text>')
+# '#vorfreude' stays German on purpose (user decision 2026-12-14).
 
 # ---- hidden spots
 for de, en in (("Wandkalender 2027 mit einem markierten Tag", "Wall calendar 2027 with a marked day"),
