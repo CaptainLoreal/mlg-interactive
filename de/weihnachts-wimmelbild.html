@@ -501,6 +501,16 @@
     .scene .bulb:nth-child(3n)   { animation-delay: -2s; }
     .scene .bulb:nth-child(3n+1) { animation-delay: -4s; }
     @keyframes glimmer { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
+    /* Weihnachtsmann: ein einziger Flug durchs Fenster beim Aufrufen der
+       Seite. Danach laeuft hier nichts mehr. Solange eine Karte offen ist,
+       wartet er. */
+    .scene .santa { animation: santa-flug 9s linear 1.5s 1 both; }
+    .scene .santa__bob { animation: santa-wippen 1.5s ease-in-out 1.5s 6 alternate; }
+    @keyframes santa-flug { from { transform: translate(262px, 206px); } to { transform: translate(832px, 184px); } }
+    @keyframes santa-wippen { from { transform: translateY(-2.5px); } to { transform: translateY(2.5px); } }
+    html:has(dialog[open]) .scene .santa,
+    html:has(dialog[open]) .scene .santa__bob { animation-play-state: paused; }
+
     /* Mit Skript: angehalten, das Skript dreht von Hand weiter. */
     .is-ticked .lights::before,
     .is-ticked .lights::after,
@@ -508,7 +518,7 @@
     .is-ticked .scene .bulb { animation-play-state: paused; }
 
     @media (prefers-reduced-motion: reduce) {
-      .scene .snow, .scene .bulb, .lights::before, .lights::after { animation: none; }
+      .scene .snow, .scene .bulb, .lights::before, .lights::after, .scene .santa, .scene .santa__bob { animation: none; }
       .snow--b { display: none; }
       .spot.is-found, dialog.card[open] .card__inner, dialog.card--final[open] .card__inner { animation: none; }
       .spot.is-hint::before { animation: none; opacity: 1; }
@@ -743,6 +753,10 @@
                   <rect x="408" y="88" width="424" height="432" rx="3" fill="#F8F6F1" />
                   <g clip-path="url(#c-glass)">
                     <rect x="420" y="100" width="400" height="410" fill="url(#g-sky)" />
+                    <!-- Weihnachtsmann: fliegt beim Aufrufen der Seite einmal durch den Himmel.
+                         Ohne Animation steht er links neben dem Glas und ist nicht zu sehen
+                         (so auch in den Karten und auf der Postkarte). -->
+                    <g class="santa" transform="translate(240 206)"><g class="santa__bob"><g transform="rotate(-7) scale(.88)"><path d="M30 6Q52 2 74 4T111 1T148 -2" stroke="#6E5236" stroke-width="1.1" fill="none" /><g><path d="M5 27H40Q50 27 50 17" stroke="#E0B354" stroke-width="2.4" stroke-linecap="round" fill="none" /><path d="M12 21v6M34 21v6" stroke="#E0B354" stroke-width="2.2" stroke-linecap="round" /><circle cx="9" cy="1" r="9" fill="#5E7F6A" /><path d="M5 -7q4 -4 8 0" stroke="#E0B354" stroke-width="2" stroke-linecap="round" fill="none" /><rect x="16" y="-4" width="15" height="17" rx="6" fill="#b50034" /><circle cx="24.5" cy="-8.5" r="5.2" fill="#F0C9A8" /><path d="M19.6 -8Q24.5 2 29.6 -8Q24.5 -5 19.6 -8Z" fill="#FDFEFE" /><path d="M19 -10.5Q21 -19 29.5 -12Z" fill="#b50034" /><path d="M20.5 -15.5L12.5 -17" stroke="#b50034" stroke-width="3.4" stroke-linecap="round" /><circle cx="11.5" cy="-17.2" r="2.6" fill="#FDFEFE" /><path d="M18.6 -10.6H30" stroke="#FDFEFE" stroke-width="2.6" stroke-linecap="round" /><path d="M0 4Q0 0 4 0H9V12H36Q40 12 41 8H47Q48 22 38 22H9Q0 22 0 13Z" fill="#b50034" /><path d="M4 16H38" stroke="#E0B354" stroke-width="1.6" stroke-linecap="round" /></g><g transform="translate(76 6)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(113 3)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(150 0)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#b50034" /></g></g></g></g>
                     <!-- Haus links -->
                     <rect x="420" y="334" width="152" height="180" fill="#A9BAC8" />
                     <path d="M408 340L496 286L584 340Z" fill="#FDFEFE" />
