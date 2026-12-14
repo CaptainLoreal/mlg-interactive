@@ -476,23 +476,27 @@
     /* Leises Leben in der Szene: Schnee faellt, die Lichterkette glimmt.
        Auch hier in Schritten: Bewegung innerhalb der Zeichnung laesst den
        Browser das Bild neu malen, also 10-mal pro Sekunde beim Schnee und
-       2-mal beim Glimmen (alle Lichter wechseln im selben Moment). */
-    .snow { animation: snowfall 46s steps(460) infinite; }
-    .snow--b { animation-name: snowfall-b; }
+       2-mal beim Glimmen (alle Lichter wechseln im selben Moment).
+       Die Regeln gelten bewusst nur im grossen Bild (.scene): Die Karten
+       zeigen einen Ausschnitt derselben Zeichnung (<use>), und dort liefe
+       jede Animation als eigene Kopie ungebremst mit. In den Karten steht
+       das Bild deshalb still. */
+    .scene .snow { animation: snowfall 46s steps(460) infinite; }
+    .scene .snow--b { animation-name: snowfall-b; }
     @keyframes snowfall   { from { transform: translateY(0); }      to { transform: translateY(410px); } }
     @keyframes snowfall-b { from { transform: translateY(-410px); } to { transform: translateY(0); } }
-    .bulb { animation: glimmer 6s steps(6) infinite; }
-    .bulb:nth-child(3n)   { animation-delay: -2s; }
-    .bulb:nth-child(3n+1) { animation-delay: -4s; }
+    .scene .bulb { animation: glimmer 6s steps(6) infinite; }
+    .scene .bulb:nth-child(3n)   { animation-delay: -2s; }
+    .scene .bulb:nth-child(3n+1) { animation-delay: -4s; }
     @keyframes glimmer { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
     /* Mit Skript: angehalten, das Skript dreht von Hand weiter. */
     .is-ticked .lights::before,
     .is-ticked .lights::after,
-    .is-ticked .snow,
-    .is-ticked .bulb { animation-play-state: paused; }
+    .is-ticked .scene .snow,
+    .is-ticked .scene .bulb { animation-play-state: paused; }
 
     @media (prefers-reduced-motion: reduce) {
-      .snow, .bulb, .lights::before, .lights::after { animation: none; }
+      .scene .snow, .scene .bulb, .lights::before, .lights::after { animation: none; }
       .snow--b { display: none; }
       .spot.is-found, dialog.card[open] .card__inner, dialog.card--final[open] .card__inner { animation: none; }
       .spot.is-hint::before { animation: none; opacity: 1; }
@@ -1273,25 +1277,31 @@
       });
 
       // ----- Schnee und Lichter sparsam bewegen -----
-      // Die Animationen stehen still (.is-ticked) und werden hier 12-mal pro
-      // Sekunde von Hand weitergedreht, statt den Browser in jedem Frame neu
-      // zeichnen zu lassen. Ist eine Karte offen oder der Tab im Hintergrund,
-      // ruht alles. Das Glimmen der Lichter in der Zeichnung wechselt nur alle
-      // halbe Sekunde, es wird deshalb nur bei jedem sechsten Takt angefasst.
+      // Die Animationen stehen still (.is-ticked) und werden hier von Hand
+      // weitergedreht, statt den Browser in jedem Frame neu zeichnen zu lassen:
+      // der Schnee im Fenster 12-mal pro Sekunde, die Lichterkette oben 4-mal,
+      // das Glimmen in der Zeichnung 2-mal. Ist eine Karte offen oder der Tab
+      // im Hintergrund, ruht alles.
       (function () {
         if (reduce || !document.getAnimations) return;
         var root = document.documentElement;
         var TICK = 83;
-        var fast = [], slow = [];
+        var groups = [
+          { name: /^snowfall/, every: 1, list: [] },
+          { name: /^twinkle$/, every: 3, list: [] },
+          { name: /^glimmer$/, every: 6, list: [] }
+        ];
         var clock = 0, last = 0, n = 0;
         function collect() {
-          fast = []; slow = [];
+          var found = 0;
+          groups.forEach(function (g) { g.list = []; });
           document.getAnimations().forEach(function (a) {
             var name = a.animationName || '';
-            if (/^(snowfall|twinkle)/.test(name)) fast.push(a);
-            else if (name === 'glimmer') slow.push(a);
+            for (var i = 0; i < groups.length; i++) {
+              if (groups[i].name.test(name)) { groups[i].list.push(a); found++; break; }
+            }
           });
-          return fast.length + slow.length;
+          return found;
         }
         function seek(list) {
           var moved = 0;
@@ -1309,8 +1319,10 @@
           if (document.hidden || isOpen(card) || isOpen(finalCard)) return;
           clock += Math.min(gap, 250);
           n++;
-          var moved = seek(fast);
-          if (n % 6 === 0) seek(slow);
+          var moved = 0;
+          for (var i = 0; i < groups.length; i++) {
+            if (n % groups[i].every === 0) moved += seek(groups[i].list);
+          }
           // Wurden die Animationen neu angelegt (z. B. nach einem Wechsel der
           // Bewegungs-Einstellung), holen wir sie alle zwei Sekunden neu.
           if (!moved && n % 24 === 0) collect();
