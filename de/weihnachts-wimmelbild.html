@@ -122,7 +122,7 @@
       margin: 0 auto;
       padding: 54px var(--gutter) 0;
     }
-    .top img { display: block; height: 34px; width: auto; }
+    .top img { display: block; height: 44px; width: auto; }
 
     .intro {
       max-width: 1240px;
@@ -143,6 +143,7 @@
       font-size: clamp(17px, 2.2vw, 20px);
       color: #DDE6E0;
     }
+    .intro__lead span { display: block; }
     .noscript { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 12px; color: var(--snow-soft); }
 
     /* ---------- Zaehler ---------- */
@@ -342,13 +343,18 @@
     @keyframes cardrise { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 
     .card__pic {
+      width: 100%;
       aspect-ratio: 16 / 9;
       max-height: 34vh;
       max-height: 34svh;
       background: #E6E0D7;
       border-bottom: 1px solid rgba(31, 35, 39, .08);
     }
-    .card--final .card__pic { aspect-ratio: 4 / 3; max-height: 36vh; max-height: 36svh; }
+    /* Schlusskarte: auf niedrigen Bildschirmen gibt das Bild nach, damit
+       Text und Knoepfe ohne Scrollen sichtbar bleiben. */
+    .card--final .card__inner { display: flex; flex-direction: column; }
+    .card--final .card__pic { flex: 0 1 auto; min-height: 120px; aspect-ratio: 4 / 3; max-height: 36vh; max-height: 36svh; }
+    .card--final .card__body { flex: none; }
     .card__pic svg { display: block; width: 100%; height: 100%; }
     .card__pic text { font-family: "Helvetica", Arial, sans-serif; }
 
@@ -424,9 +430,15 @@
       .card__actions .card__btn { padding: 0 10px; font-size: 15px; }
     }
     .card__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .card--final .card__q { margin-bottom: 12px; }
-    .card__text { margin: 0 0 16px; font-size: 18px; line-height: 1.45; }
-    .card__sign { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; font-size: 18px; font-weight: 700; }
+    .card--final .card__q { margin-bottom: 14px; font-size: clamp(22px, 6.2vw, 27px); }
+    .card__text { margin: 0 0 12px; font-size: 18px; line-height: 1.45; }
+    .card__text + .card__sign { margin-top: 18px; }
+    /* Dreiklang: Umbruch nur zwischen den Saetzen. */
+    .triade { text-wrap: wrap; }
+    .triade span { display: inline-block; white-space: nowrap; }
+    .herz { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.2em; fill: var(--red); }
+    .outro .herz { fill: #F0597A; }
+    .card__sign { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; font-size: 17px; line-height: 1.3; font-weight: 700; }
     .card__mark { display: block; width: 30px; height: auto; }
 
     /* ---------- Gruss und Fragenliste unter der Szene ---------- */
@@ -466,7 +478,7 @@
     @media (min-width: 720px) {
       :root { --gutter: 32px; }
       .top { padding-top: 62px; }
-      .top img { height: 40px; }
+      .top img { height: 54px; }
       .intro { padding-top: 32px; padding-bottom: 18px; }
       .stage { padding: 0 var(--gutter); }
       .bar { padding: 0 0 12px; }
@@ -518,7 +530,11 @@
   <main>
     <section class="intro">
       <h1>Das Büro zwischen den Jahren</h1>
-      <p class="intro__lead" data-sie="Hier sind drei Spuren eines guten Jahres versteckt. Finden Sie sie?">Hier sind drei Spuren eines guten Jahres versteckt. Findest du sie?</p>
+      <p class="intro__lead">
+        <span>Wie war 2026, wie wird 2027?</span>
+        <span data-sie="Hier sind drei Spuren eines guten Jahres versteckt. Finden Sie sie?">Hier sind drei Spuren eines guten Jahres versteckt. Findest du sie?</span>
+        <span data-sie="Klicken Sie sie an!">Klicke sie an!</span>
+      </p>
     </section>
     <noscript><p class="noscript">Das Suchspiel braucht JavaScript. Die drei Fragen stehen auch ohne Suchen in der Liste unter dem Bild.</p></noscript>
 
@@ -1035,9 +1051,10 @@
 
     <!-- Erscheint nach dem dritten Fund dauerhaft unter dem Bild -->
     <section class="outro" id="outro" hidden>
-      <h2>Drei Spuren, ein gutes Jahr.</h2>
-      <p data-sie="Danke für die Zusammenarbeit 2026. Wir wünschen Ihnen ruhige Tage und ein neugieriges neues Jahr.">Danke für die Zusammenarbeit 2026. Wir wünschen dir ruhige Tage und ein neugieriges neues Jahr.</p>
-      <p class="outro__sign" data-sie="Ihr MLG-Team">Dein MLG-Team</p>
+      <h2 class="triade"><span>Drei Spuren.</span> <span>Drei gute Fragen.</span> <span>Drei gute Antworten.</span></h2>
+      <p>Danke für die vertrauensvolle Zusammenarbeit in 2026&nbsp;<svg class="herz" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.6 12.1a5 5 0 0 1 7.07-7.07L12 6.36l1.33-1.33a5 5 0 0 1 7.07 7.07z"/></svg></p>
+      <p data-sie="Wir wünschen Ihnen von ganzem Herzen frohe Feiertage und ein 2027 voller Neugier und persönlicher Entdeckungen.">Wir wünschen dir von ganzem Herzen frohe Feiertage und ein 2027 voller Neugier und persönlicher Entdeckungen.</p>
+      <p class="outro__sign" data-sie="Ihr Team der Munich&nbsp;Leadership&nbsp;Group">Dein Team der Munich&nbsp;Leadership&nbsp;Group</p>
     </section>
 
     <!-- Alle Fragen ohne Suchen. Die Karten lesen ihren Text aus dieser Liste,
@@ -1047,7 +1064,7 @@
       <ol>
         <li>
           <span class="alle__wo">Das Whiteboard voller abgehakter Punkte</span>
-          <span class="alle__q" id="q-whiteboard" data-sie="Was haben Sie mit Ihrem Team geschafft, das im Januar noch unmöglich schien?">Was habt ihr geschafft, das im Januar noch unmöglich schien?</span>
+          <span class="alle__q" id="q-whiteboard" data-sie="Was haben Sie 2026 geschafft, auf das Sie stolz sind?">Was hast du 2026 geschafft, auf das du stolz bist?</span>
         </li>
         <li>
           <span class="alle__wo">Die Dankeskarte am Monitor</span>
@@ -1086,12 +1103,13 @@
   <dialog class="card card--final" id="final" aria-labelledby="final-q">
     <div class="card__inner">
       <div class="card__pic" aria-hidden="true">
-        <svg viewBox="420 100 400 300" preserveAspectRatio="xMidYMid meet" focusable="false"><use href="#buero" /></svg>
+        <svg viewBox="420 100 400 300" preserveAspectRatio="xMidYMin slice" focusable="false"><use href="#buero" /></svg>
       </div>
       <div class="card__body">
-        <p class="card__q" id="final-q">Drei Spuren, ein gutes Jahr.</p>
-        <p class="card__text" data-sie="Danke für die Zusammenarbeit 2026. Wir wünschen Ihnen ruhige Tage und ein neugieriges neues Jahr.">Danke für die Zusammenarbeit 2026. Wir wünschen dir ruhige Tage und ein neugieriges neues Jahr.</p>
-        <p class="card__sign"><img class="card__mark" src="../assets/mark.svg" alt="" width="90" height="87" /><span data-sie="Ihr MLG-Team">Dein MLG-Team</span></p>
+        <p class="card__q triade" id="final-q"><span>Drei Spuren.</span> <span>Drei gute Fragen.</span> <span>Drei gute Antworten.</span></p>
+        <p class="card__text">Danke für die vertrauensvolle Zusammenarbeit in 2026&nbsp;<svg class="herz" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.6 12.1a5 5 0 0 1 7.07-7.07L12 6.36l1.33-1.33a5 5 0 0 1 7.07 7.07z"/></svg></p>
+        <p class="card__text" data-sie="Wir wünschen Ihnen von ganzem Herzen frohe Feiertage und ein 2027 voller Neugier und persönlicher Entdeckungen.">Wir wünschen dir von ganzem Herzen frohe Feiertage und ein 2027 voller Neugier und persönlicher Entdeckungen.</p>
+        <p class="card__sign"><img class="card__mark" src="../assets/mark.svg" alt="" width="90" height="87" /><span data-sie="Ihr Team der Munich&nbsp;Leadership&nbsp;Group">Dein Team der Munich&nbsp;Leadership&nbsp;Group</span></p>
         <div class="card__actions">
           <button type="button" class="card__btn" id="final-btn"><span class="card__lbl">Zurück ins Büro</span></button>
           <a class="card__btn card__btn--ghost" href="./"><span class="card__lbl">Zur Homepage</span></a>
