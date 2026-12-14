@@ -93,9 +93,9 @@ for de, en in (("Wandkalender 2027 mit einem markierten Tag", "2027 wall calenda
 rep('<span>Drei Spuren.</span> <span>Drei gute Fragen.</span> <span>Drei gute Antworten.</span>',
     '<span>Three clues.</span> <span>Three good questions.</span> <span>Three good answers.</span>', 2)
 rep('>Vielen Dank für die vertrauensvolle Zusammenarbeit in 2026&nbsp;',
-    '>Thank you for your trust and for working with us in 2026&nbsp;', 2)
+    '>Thank you for our trustful collaboration in 2026&nbsp;', 2)
 rep('>Wir wünschen dir von ganzem Herzen frohe Feiertage und ein 2027 voller Neugier und persönlicher Entdeckungen.<',
-    '>From the bottom of our hearts, we wish you happy holidays and a 2027 full of curiosity and personal discoveries.<', 2)
+    '>From the bottom of our hearts, we wish you Happy Holidays and a 2027 full of curiosity and personal discoveries.<', 2)
 rep('>Dein Team der Munich&nbsp;Leadership&nbsp;Group<', '>All of us at Munich&nbsp;Leadership&nbsp;Group<')
 rep('>Dein Team der</span>', '>All of us at</span>')
 
