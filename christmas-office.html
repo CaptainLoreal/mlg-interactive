@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- ENGLISCHE FASSUNG, erzeugt von scripts/build_christmas_en.py aus
+       de/weihnachts-wimmelbild.html. Nicht von Hand aendern.
+       Weihnachtsgruss 2026. Nur per Direktlink aus der Kundenmail erreichbar:
+       nicht in der Sitemap, nicht im Index. Bewusst ohne Analytics, ohne
+       Speicherung und ohne externe Dienste (alles liegt inline in dieser Datei,
+       nur Schrift und Logo kommen vom eigenen Server). Bitte den Umami-Loader
+       hier NICHT nachruesten.
+       Englisch kennt kein Du/Sie, daher gibt es hier keinen Anrede-Schalter. -->
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#173A31" />
+  <title>Three clues to a good year — Munich Leadership Group</title>
+  <meta name="description" content="An empty office between the years and three clues to a good year. A small greeting from Munich Leadership Group." />
+  <meta property="og:title" content="Three clues to a good year" />
+  <meta property="og:description" content="An empty office between the years. Can you find the three clues to a good year?" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <style>
+    @font-face { font-family: "Helvetica"; src: url("assets/fonts/Helvetica-Light.woff2?v=3") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helvetica"; src: url("assets/fonts/Helvetica.woff2?v=2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Helvetica"; src: url("assets/fonts/Helvetica-Oblique.woff2?v=2") format("woff2"); font-weight: 400 500; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Helvetica"; src: url("assets/fonts/Helvetica-Bold.woff2?v=2") format("woff2"); font-weight: 600 900; font-style: normal; font-display: swap; }
+
+    :root {
+      --red: #b50034;
+      --red-deep: #8a0026;
+      --paper: #F4F0EA;
+      --card: #FBF8F2;
+      --ink: #1F2327;
+      --ink-soft: #5E6663;
+      --line: #DDD6CA;
+      --pine: #173A31;
+      --pine-deep: #0F2A23;
+      --gold: #F2CE7A;
+      --snow: #F6F2EA;
+      --snow-soft: #BFCEC6;
+      --gutter: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--pine-deep) linear-gradient(180deg, #205045 0, var(--pine) 360px, var(--pine-deep) 100%);
+      color: var(--snow);
+      font-family: "Helvetica", Arial, "Arial Nova", sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    .top, main, .foot { position: relative; z-index: 1; }
+
+    /* ---------- Weihnachtliche Rahmung ----------
+       Tannengruene Winternacht um das Bild herum, oben haengt eine
+       Lichterkette. Die Flocken auf der Seite stehen still (ein bewegter,
+       bildschirmfuellender Schnee war zu teuer); es schneit nur im Fenster
+       der Zeichnung. Alles gezeichnet, nichts geladen.
+
+       Sparsam bewegt: Solange eine CSS-Animation laeuft, setzt der Browser
+       in jedem Bildschirm-Frame (60- bis 120-mal pro Sekunde) ein neues Bild
+       zusammen, auch wenn sich kaum etwas aendert. Deshalb stehen Schnee und
+       Lichter still (.is-ticked) und das Skript am Seitenende dreht sie nur
+       12-mal pro Sekunde ein Stueck weiter; gemessen ist das rund ein Drittel
+       der Last bei 30 Hz und entsprechend weniger bei 60 und 120 Hz.
+       Ohne Skript laufen die Animationen selbst, dann wenigstens in Schritten
+       (steps) auf einem gemeinsamen 50-ms-Raster. */
+    .flurry { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .flurry i { position: absolute; inset: 0; }
+    .flurry i:first-child {
+      opacity: .8;
+      background-image:
+        radial-gradient(circle at 34px 52px, #fff 0 2.2px, transparent 2.8000000000000003px),
+        radial-gradient(circle at 148px 18px, #fff 0 1.7px, transparent 2.3px),
+        radial-gradient(circle at 262px 96px, #fff 0 2.5px, transparent 3.1px),
+        radial-gradient(circle at 372px 44px, #fff 0 1.8px, transparent 2.4px),
+        radial-gradient(circle at 96px 188px, #fff 0 1.9px, transparent 2.5px),
+        radial-gradient(circle at 214px 236px, #fff 0 2.3px, transparent 2.9px),
+        radial-gradient(circle at 330px 204px, #fff 0 1.6px, transparent 2.2px),
+        radial-gradient(circle at 58px 330px, #fff 0 2.4px, transparent 3.0px),
+        radial-gradient(circle at 176px 372px, #fff 0 1.7px, transparent 2.3px),
+        radial-gradient(circle at 298px 338px, #fff 0 2.1px, transparent 2.7px),
+        radial-gradient(circle at 396px 296px, #fff 0 1.5px, transparent 2.1px);
+      background-size: 420px 420px;
+    }
+    .flurry i:last-child {
+      opacity: .5;
+      background-image:
+        radial-gradient(circle at 22px 30px, #fff 0 1.2px, transparent 1.7999999999999998px),
+        radial-gradient(circle at 118px 74px, #fff 0 1.4px, transparent 2.0px),
+        radial-gradient(circle at 236px 22px, #fff 0 1.1px, transparent 1.7000000000000002px),
+        radial-gradient(circle at 64px 158px, #fff 0 1.5px, transparent 2.1px),
+        radial-gradient(circle at 182px 196px, #fff 0 1.2px, transparent 1.7999999999999998px),
+        radial-gradient(circle at 272px 138px, #fff 0 1.3px, transparent 1.9px),
+        radial-gradient(circle at 140px 268px, #fff 0 1.1px, transparent 1.7000000000000002px),
+        radial-gradient(circle at 30px 252px, #fff 0 1.3px, transparent 1.9px);
+      background-size: 300px 300px;
+    }
+
+    .lights {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      z-index: 1;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 56'%3E%3Cpath d='M0 5Q90 47 180 5' fill='none' stroke='%230B211B' stroke-width='1.6'/%3E%3Crect x='23.2' y='14.1' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='25.2' cy='24.1' rx='4.2' ry='6' fill='%23FFD98A'/%3E%3Crect x='66.4' y='23.8' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='68.4' cy='33.8' rx='4.2' ry='6' fill='%23F2557A'/%3E%3Crect x='109.6' y='23.8' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='111.6' cy='33.8' rx='4.2' ry='6' fill='%23FFF4DA'/%3E%3Crect x='152.8' y='14.1' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='154.8' cy='24.1' rx='4.2' ry='6' fill='%23FFD98A'/%3E%3C/svg%3E") repeat-x center top / 180px 56px;
+    }
+    .lights::before, .lights::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 56'%3E%3Cdefs%3E%3CradialGradient id='g0'%3E%3Cstop offset='0' stop-color='%23FFE2A0' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FFE2A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g2'%3E%3Cstop offset='0' stop-color='%23FFE2A0' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FFE2A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='25.2' cy='24.1' r='17' fill='url(%23g0)'/%3E%3Ccircle cx='111.6' cy='33.8' r='17' fill='url(%23g2)'/%3E%3C/svg%3E") repeat-x center top / 180px 56px;
+      will-change: opacity;
+      animation: twinkle 3.4s steps(17) infinite alternate;
+    }
+    .lights::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 56'%3E%3Cdefs%3E%3CradialGradient id='g1'%3E%3Cstop offset='0' stop-color='%23FF8FA8' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FF8FA8' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g3'%3E%3Cstop offset='0' stop-color='%23FFE2A0' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FFE2A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='68.4' cy='33.8' r='17' fill='url(%23g1)'/%3E%3Ccircle cx='154.8' cy='24.1' r='17' fill='url(%23g3)'/%3E%3C/svg%3E"); animation-direction: alternate-reverse; }
+    @keyframes twinkle { from { opacity: .3; } to { opacity: 1; } }
+
+    .top {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 54px var(--gutter) 0;
+    }
+    .top img { display: block; height: 58px; width: auto; }
+
+    .intro {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px var(--gutter) 14px;
+    }
+    .intro h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 6.4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    .intro__lead {
+      margin: 0;
+      max-width: 34em;
+      font-size: clamp(17px, 2.2vw, 20px);
+      color: #DDE6E0;
+    }
+    .intro__lead span { display: block; }
+    .noscript { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 12px; color: var(--snow-soft); }
+
+    /* ---------- Zaehler ---------- */
+    .stage { max-width: 1240px; margin: 0 auto; }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 36px;
+      padding: 0 var(--gutter) 10px;
+    }
+    .bar p { margin: 0; }
+    .bar__count { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; white-space: nowrap; }
+    /* Der Zaehler: drei Christbaumkugeln, die sich mit jedem Fund fuellen. */
+    .bar__dots { display: inline-flex; gap: 8px; padding-top: 6px; }
+    .bar__dots i {
+      position: relative;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: rgba(242, 206, 122, .2);
+      transition: background-color .35s ease, box-shadow .35s ease;
+    }
+    .bar__dots i::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: -7px;
+      width: 6px; height: 5px;
+      margin-left: -3px;
+      border-radius: 2px 2px 0 0;
+      background: var(--gold);
+    }
+    .bar__dots i.is-on {
+      background: #D2143F radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .55) 0 1.6px, transparent 2.4px);
+      box-shadow: 0 0 12px 2px rgba(242, 206, 122, .55);
+    }
+    .bar__pan { display: none; font-size: 13px; color: var(--snow-soft); text-align: right; }
+    .stage.is-pannable .bar__pan { display: block; }
+
+    /* ---------- Szene ----------
+       Auf breiten Bildschirmen passt sie komplett ins Bild. Auf dem Handy
+       behaelt sie eine angenehme Hoehe und laesst sich seitlich wischen, damit
+       jedes Detail gross genug zum Antippen bleibt (mind. 44 x 44 px). */
+    .stage__frame { position: relative; }
+    .stage__scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      background: #E9E4DC;
+    }
+    .stage__scroll::-webkit-scrollbar { display: none; }
+    .scene-wrap {
+      position: relative;
+      width: max(100%, calc(min(62vh, 540px) * 16 / 9));
+      width: max(100%, calc(min(62svh, 540px) * 16 / 9));
+    }
+    .scene { display: block; width: 100%; height: auto; }
+    .scene text { font-family: "Helvetica", Arial, sans-serif; }
+
+    /* Die versteckten Spuren: unsichtbare Schaltflaechen ueber der Zeichnung.
+       Bewusst ohne Hover-Effekt und ohne Zeigefinger, sonst verraet die Maus
+       das Versteck. */
+    .spot {
+      position: absolute;
+      left: calc(var(--x) * 1%);
+      top: calc(var(--y) * 1%);
+      width: calc(var(--w) * 1%);
+      height: calc(var(--h) * 1%);
+      min-width: 44px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      padding: 0;
+      border: 3px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      cursor: default;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .spot:focus { outline: none; }
+    .spot:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .spot.is-found {
+      border-color: var(--red);
+      animation: found .45s cubic-bezier(.2, .9, .3, 1.2);
+    }
+    .spot.is-found::after {
+      content: "";
+      position: absolute;
+      top: -12px; right: -12px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+      box-shadow: 0 0 0 2px #fff;
+    }
+    @keyframes found {
+      from { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
+      to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    /* Dezenter Hinweis nach 20 Sekunden ohne Fund */
+    .spot.is-hint::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: inherit;
+      border: 3px solid #fff;
+      box-shadow: 0 0 20px 6px rgba(255, 226, 160, .8);
+      opacity: 0;
+      animation: hint 1.2s ease-in-out 2;
+    }
+    @keyframes hint { 0%, 100% { opacity: 0; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.03); } }
+
+    /* Liegt die gesuchte Spur ausserhalb des Bildausschnitts, zeigt ein Pfeil
+       am Rand die Richtung. */
+    .nudge {
+      position: absolute;
+      top: 50%;
+      width: 44px; height: 44px;
+      margin-top: -22px;
+      border-radius: 50%;
+      background: rgba(251, 248, 242, .94);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .nudge::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 11px; height: 11px;
+      border: solid var(--red);
+      border-width: 0 3px 3px 0;
+    }
+    .nudge--left { left: 10px; }
+    .nudge--left::before { transform: translate(-30%, -50%) rotate(135deg); }
+    .nudge--right { right: 10px; }
+    .nudge--right::before { transform: translate(-70%, -50%) rotate(-45deg); }
+    .nudge.is-on { animation: nudge 1.2s ease-in-out 2; }
+    @keyframes nudge { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+    /* Kleines Echo, wenn ein Tipp ins Leere geht */
+    .ripple {
+      position: absolute;
+      width: 36px; height: 36px;
+      margin: -18px 0 0 -18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .95);
+      pointer-events: none;
+      animation: ripple .5s ease-out forwards;
+    }
+    @keyframes ripple { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+
+    /* ---------- Karten ----------
+       Oben ein vergroesserter Ausschnitt der Zeichnung (die gefundene Spur),
+       darunter die Frage. Der Ausschnitt ist kein zweites Bild, sondern
+       zeigt per <use> dieselbe Zeichnung noch einmal. */
+    dialog:not([open]) { display: none; }
+    dialog.card {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      height: fit-content;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      overflow: visible;
+    }
+    dialog.card::backdrop {
+      background: rgba(8, 24, 20, .68);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .card__inner {
+      background: var(--card);
+      border-radius: 18px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: calc(100vh - 24px);
+      max-height: calc(100svh - 24px);
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .14);
+      transform-origin: var(--ox, 50%) var(--oy, 50%);
+    }
+    /* Die Karte waechst aus der angetippten Stelle heraus. */
+    dialog.card[open] .card__inner { animation: cardin .44s cubic-bezier(.2, .85, .25, 1.03); }
+    @keyframes cardin {
+      from { opacity: 0; transform: scale(.25); }
+      55%  { opacity: 1; }
+      to   { opacity: 1; transform: none; }
+    }
+    dialog.card--final[open] .card__inner { animation: cardrise .5s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes cardrise { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+
+    .card__pic {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 34vh;
+      max-height: 34svh;
+      background: #E6E0D7;
+      border-bottom: 1px solid rgba(31, 35, 39, .08);
+    }
+    /* Schlusskarte: auf niedrigen Bildschirmen gibt das Bild nach, damit
+       Text und Knoepfe ohne Scrollen sichtbar bleiben. */
+    .card--final .card__inner { display: flex; flex-direction: column; }
+    .card--final .card__pic { flex: 0 1 auto; min-height: 120px; aspect-ratio: 4 / 3; max-height: 36vh; max-height: 36svh; }
+    .card--final .card__body { flex: none; }
+    .card--final .card__body { text-align: center; }
+    .card--final .card__sign, .card--final .card__actions { justify-content: center; }
+    .card--final .card__sign { flex-direction: column; gap: 6px; }
+    .card__pic svg { display: block; width: 100%; height: 100%; }
+    .card__pic text { font-family: "Helvetica", Arial, sans-serif; }
+
+    .card__body { position: relative; padding: 36px 26px 26px; }
+    .card--final .card__body { padding-top: 28px; }
+    .card__badge {
+      position: absolute;
+      top: -21px; left: 26px;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 22px no-repeat;
+      box-shadow: 0 0 0 4px var(--card);
+    }
+    .card__badge::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: -10px;
+      width: 12px; height: 8px;
+      margin-left: -6px;
+      border-radius: 2.5px 2.5px 0 0;
+      background: #D9B25A;
+    }
+    .card__eyebrow {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .card__q {
+      margin: 0 0 26px;
+      font-size: clamp(25px, 6.9vw, 31px);
+      line-height: 1.17;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    .card__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 26px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card__btn:hover { background: var(--red-deep); }
+    /* Die Beschriftung sitzt optisch genau in der Mitte des Knopfs. Ihr Kasten
+       reicht nur von der Versalhoehe bis zur Grundlinie (text-box), so haengt
+       die Lage nicht mehr an den Zeilenmassen der Schrift. Der kleine Abstand
+       unten gleicht aus, dass Kleinbuchstaben ihr Gewicht tiefer tragen:
+       gemessen liegt der Schwerpunkt der Beschriftungen 0,29em ueber der
+       Grundlinie, die halbe Versalhoehe waere 0,36em. */
+    .card__lbl { display: block; line-height: 1.2; padding-bottom: .09em; }
+    @supports (text-box: trim-both cap alphabetic) {
+      .card__lbl { text-box: trim-both cap alphabetic; padding-bottom: .14em; }
+    }
+    /* Zwei Knoepfe nebeneinander; wird es zu eng, rutscht der zweite darunter. */
+    .card__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card__actions .card__btn { flex: 1 1 auto; padding: 0 18px; white-space: nowrap; text-decoration: none; }
+    .card__btn--ghost { background: transparent; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
+    .card__btn--ghost:hover { background: rgba(181, 0, 52, .08); }
+    /* Auf schmalen Handys etwas kompakter, damit beide nebeneinander passen. */
+    @media (max-width: 400px) {
+      .card__actions { gap: 8px; }
+      .card__actions .card__btn { padding: 0 10px; font-size: 15px; }
+    }
+    .card__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .card--final .card__q { margin-bottom: 14px; font-size: clamp(22px, 6.2vw, 27px); }
+    .card__text { margin: 0 0 12px; font-size: 18px; line-height: 1.45; }
+    .card__text + .card__sign { margin-top: 18px; }
+    /* Dreiklang: Umbruch nur zwischen den Saetzen. */
+    .triade { text-wrap: wrap; }
+    .triade span { display: inline-block; white-space: nowrap; }
+    .herz { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.2em; fill: var(--red); }
+    .outro .herz { fill: #F0597A; }
+    .card__sign { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; font-size: 17px; line-height: 1.3; font-weight: 700; }
+    .card__mark { display: block; width: 30px; height: auto; }
+
+    /* ---------- Gruss und Fragenliste unter der Szene ---------- */
+    .outro { max-width: 1240px; margin: 28px auto 0; padding: 0 var(--gutter); }
+    .outro h2 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 34px); line-height: 1.12; letter-spacing: -0.01em; }
+    .outro p { margin: 0 0 6px; max-width: 34em; font-size: 18px; }
+    .outro__sign { font-weight: 700; }
+
+    .alle { max-width: 1240px; margin: 10px auto 0; padding: 0 var(--gutter); }
+    .alle summary {
+      display: inline-block;
+      padding: 12px 0;
+      font-size: 15px;
+      color: var(--snow-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .alle summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .alle ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; max-width: 46em; }
+    .alle li { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .alle__wo { display: block; margin-bottom: 4px; font-size: 13px; color: var(--ink-soft); }
+    .alle__q { display: block; font-size: 19px; font-weight: 700; line-height: 1.25; }
+
+    .foot {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px var(--gutter) 36px;
+      font-size: 13px;
+      color: var(--snow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+    .foot a { text-underline-offset: 3px; }
+
+    @media (min-width: 720px) {
+      :root { --gutter: 32px; }
+      .top { padding-top: 62px; }
+      .top img { height: 74px; }
+      .intro { padding-top: 32px; padding-bottom: 18px; }
+      .stage { padding: 0 var(--gutter); }
+      .bar { padding: 0 0 12px; }
+      .stage__scroll { border-radius: 14px; box-shadow: 0 0 0 1px rgba(242, 206, 122, .5), 0 34px 70px -34px rgba(0, 0, 0, .8); }
+    }
+
+    /* Leises Leben in der Szene: Schnee faellt, die Lichterkette glimmt.
+       Auch hier in Schritten: Bewegung innerhalb der Zeichnung laesst den
+       Browser das Bild neu malen, also 10-mal pro Sekunde beim Schnee und
+       2-mal beim Glimmen (alle Lichter wechseln im selben Moment).
+       Die Regeln gelten bewusst nur im grossen Bild (.scene): Die Karten
+       zeigen einen Ausschnitt derselben Zeichnung (<use>), und dort liefe
+       jede Animation als eigene Kopie ungebremst mit. In den Karten steht
+       das Bild deshalb still. */
+    .scene .snow { animation: snowfall 46s steps(460) infinite; }
+    .scene .snow--b { animation-name: snowfall-b; }
+    @keyframes snowfall   { from { transform: translateY(0); }      to { transform: translateY(410px); } }
+    @keyframes snowfall-b { from { transform: translateY(-410px); } to { transform: translateY(0); } }
+    .scene .bulb { animation: glimmer 6s steps(6) infinite; }
+    .scene .bulb:nth-child(3n)   { animation-delay: -2s; }
+    .scene .bulb:nth-child(3n+1) { animation-delay: -4s; }
+    @keyframes glimmer { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
+    /* Weihnachtsmann: fliegt immer wieder durchs Fenster, 9 s Flug, dann
+       3 s Pause (er ist dann rechts neben dem Glas). Mit Skript dreht der
+       Ticker unten ihn von Hand weiter; die Zeiten hier und dort (SANTA_*)
+       gehoeren zusammen. Solange eine Karte offen ist, wartet er. */
+    .scene .santa { animation: santa-flug 12s linear 1.5s infinite both; }
+    .scene .santa__bob { animation: santa-wippen 1.5s ease-in-out 1.5s infinite alternate both; }
+    @keyframes santa-flug { 0% { transform: translate(262px, 206px); } 75%, 100% { transform: translate(832px, 184px); } }
+    @keyframes santa-wippen { from { transform: translateY(-2.5px); } to { transform: translateY(2.5px); } }
+    html:has(dialog[open]) .scene .santa,
+    html:has(dialog[open]) .scene .santa__bob { animation-play-state: paused; }
+
+    /* Mit Skript: angehalten, das Skript dreht von Hand weiter. */
+    .is-ticked .lights::before,
+    .is-ticked .lights::after,
+    .is-ticked .scene .snow,
+    .is-ticked .scene .bulb,
+    .is-ticked .scene .santa,
+    .is-ticked .scene .santa__bob { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene .snow, .scene .bulb, .lights::before, .lights::after, .scene .santa, .scene .santa__bob { animation: none; }
+      .snow--b { display: none; }
+      .spot.is-found, dialog.card[open] .card__inner, dialog.card--final[open] .card__inner { animation: none; }
+      .spot.is-hint::before { animation: none; opacity: 1; }
+      .nudge.is-on { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flurry" aria-hidden="true"><i></i><i></i></div>
+  <div class="lights" aria-hidden="true"></div>
+
+  <header class="top">
+    <a href="./" aria-label="Munich Leadership Group, to the homepage">
+      <img src="assets/logo-white-bold.svg" alt="Munich Leadership Group" width="300" height="119" />
+    </a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>The office between the years</h1>
+      <p class="intro__lead">
+        <span>How was 2026, what will 2027 bring?</span>
+        <span>Three clues to a good year are hidden here. Can you find them?</span>
+        <span>Click on them!</span>
+      </p>
+    </section>
+    <noscript><p class="noscript">The game needs JavaScript. The three questions are also listed below the picture.</p></noscript>
+
+    <section class="stage" id="stage" aria-label="Hidden-object picture: the office">
+      <div class="bar">
+        <p class="bar__count">
+          <span class="bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="count-text" aria-live="polite">0 of 3 found</span>
+        </p>
+        <p class="bar__pan">Swipe sideways <span aria-hidden="true">↔</span></p>
+      </div>
+
+      <div class="stage__frame">
+        <div class="stage__scroll" id="stage-scroll">
+          <div class="scene-wrap" id="scene-wrap">
+            <svg class="scene" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-title scene-desc">
+              <title id="scene-title">An empty office between the years</title>
+              <desc id="scene-desc">Flat illustration of an empty office in winter light. On the left a shelf with a small Christmas tree, next to it a wall calendar and an office plant. In the middle a window with fairy lights, a star and a view of snowy roofs, on the sill a candle arch and two coffee mugs. Next to it a decorated Christmas tree with presents, paper stars above. On the right a desk with a monitor, above it a fir garland, a pinboard, a clock and a whiteboard, in front of it an office chair with a red scarf.</desc>
+
+              <defs>
+                <linearGradient id="g-wall" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" stop-color="#EDE9E2" />
+                  <stop offset=".5" stop-color="#EBE6DE" />
+                  <stop offset="1" stop-color="#E0DAD0" />
+                </linearGradient>
+                <linearGradient id="g-sky" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#B7C9D7" />
+                  <stop offset="1" stop-color="#E2E9EE" />
+                </linearGradient>
+                <radialGradient id="g-glow">
+                  <stop offset="0" stop-color="#FFE2A0" stop-opacity=".9" />
+                  <stop offset="1" stop-color="#FFE2A0" stop-opacity="0" />
+                </radialGradient>
+                <clipPath id="c-glass"><rect x="420" y="100" width="400" height="410" /></clipPath>
+                <g id="leaf">
+                  <path d="M0,0 C16,-15 46,-16 66,0 C46,16 16,15 0,0 Z" />
+                  <path d="M5,0H58" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.6" stroke-linecap="round" />
+                </g>
+                <path id="heartleaf" d="M0,0 C-10,-14 -30,-10 -30,6 C-30,22 -12,28 0,40 C12,28 30,22 30,6 C30,-10 10,-14 0,0Z" />
+                <g id="flakes" fill="#fff">
+                  <circle cx="438" cy="128" r="2.5" /><circle cx="470" cy="170" r="3" /><circle cx="455" cy="230" r="2" /><circle cx="492" cy="118" r="2" />
+                  <circle cx="515" cy="205" r="3" /><circle cx="540" cy="150" r="2.5" /><circle cx="566" cy="260" r="2" /><circle cx="580" cy="125" r="3" />
+                  <circle cx="602" cy="190" r="2" /><circle cx="640" cy="140" r="2.5" /><circle cx="655" cy="235" r="3" /><circle cx="678" cy="112" r="2" />
+                  <circle cx="690" cy="185" r="2.5" /><circle cx="712" cy="250" r="2" /><circle cx="735" cy="135" r="3" /><circle cx="752" cy="215" r="2" />
+                  <circle cx="778" cy="160" r="2.5" /><circle cx="800" cy="120" r="2" /><circle cx="806" cy="240" r="3" /><circle cx="440" cy="300" r="2" />
+                  <circle cx="476" cy="280" r="2.5" /><circle cx="520" cy="320" r="2" /><circle cx="548" cy="300" r="3" /><circle cx="600" cy="300" r="2.5" />
+                  <circle cx="648" cy="310" r="2" /><circle cx="668" cy="350" r="3" /><circle cx="690" cy="275" r="2" /><circle cx="728" cy="290" r="2.5" />
+                  <circle cx="790" cy="285" r="2" /><circle cx="462" cy="420" r="2.5" /><circle cx="505" cy="385" r="2" /><circle cx="560" cy="440" r="3" />
+                  <circle cx="610" cy="360" r="2" /><circle cx="650" cy="400" r="2.5" /><circle cx="688" cy="440" r="2" /><circle cx="740" cy="400" r="3" />
+                  <circle cx="768" cy="350" r="2" /><circle cx="802" cy="420" r="2.5" /><circle cx="430" cy="360" r="3" /><circle cx="585" cy="215" r="2" />
+                  <circle cx="625" cy="255" r="2.5" /><circle cx="760" cy="470" r="2" /><circle cx="480" cy="480" r="2.5" /><circle cx="530" cy="250" r="2" />
+                  <circle cx="715" cy="495" r="2.5" /><circle cx="590" cy="500" r="2" /><circle cx="445" cy="505" r="2" /><circle cx="795" cy="350" r="2" />
+                </g>
+              </defs>
+
+              <g id="buero">
+                <!-- ===== Raum ===== -->
+                <rect width="1600" height="700" fill="url(#g-wall)" />
+                <rect y="700" width="1600" height="200" fill="#CDBBA2" />
+                <g stroke="#BFAC92" stroke-width="2" fill="none">
+                  <path d="M0 754H1600M0 822H1600" />
+                  <path d="M180 702V754M620 702V754M1040 702V754M1420 702V754M380 754V822M860 754V822M1280 754V822M120 822V900M700 822V900M1180 822V900" />
+                </g>
+                <!-- Winterlicht, das durchs Fenster auf den Boden faellt -->
+                <path d="M432 703H808L906 900H362Z" fill="#fff" opacity=".2" />
+                <path d="M612 703H628L652 900H622Z" fill="#CDBBA2" opacity=".55" />
+                <rect y="686" width="1600" height="16" fill="#F5F2EC" />
+                <rect y="701" width="1600" height="3" fill="#A99679" opacity=".45" />
+
+                <!-- Lichtschalter -->
+                <rect x="1574" y="424" width="16" height="24" rx="2" fill="#F5F2EC" stroke="#D5CFC4" stroke-width="1.5" />
+
+                <!-- ===== Regal ===== -->
+                <g id="regal">
+                  <ellipse cx="146" cy="731" rx="128" ry="8" fill="#000" opacity=".07" />
+                  <rect x="36" y="190" width="220" height="540" rx="3" fill="#B58D63" />
+                  <rect x="48" y="202" width="196" height="514" fill="#8F6D4C" />
+                  <rect x="48" y="202" width="196" height="6" fill="#000" opacity=".14" />
+
+                  <!-- Fach 1: Buecher und Globus -->
+                  <rect x="60" y="238" width="16" height="80" fill="#5B7083" />
+                  <rect x="78" y="226" width="20" height="92" fill="#E3D7C2" />
+                  <rect x="83" y="240" width="10" height="4" fill="#B8A98E" />
+                  <rect x="100" y="244" width="14" height="74" fill="#b50034" />
+                  <!-- Das gelbe Buch steht mit dem Titel nach vorn: "The Leading Brain" -->
+                  <g id="buch">
+                    <rect x="120" y="227" width="67" height="91" rx="1.5" fill="#000" opacity=".13" />
+                    <rect x="117" y="224" width="67" height="94" rx="1.5" fill="#E0B354" />
+                    <rect x="117" y="224" width="5" height="94" fill="#C4973F" />
+                    <g font-size="11.5" font-weight="700" fill="#2B3036">
+                      <text x="128" y="249">THE</text>
+                      <text x="128" y="262.5" textLength="50" lengthAdjust="spacingAndGlyphs">LEADING</text>
+                      <text x="128" y="276">BRAIN</text>
+                    </g>
+                    <rect x="128" y="299" width="30" height="2.5" fill="#2B3036" opacity=".5" />
+                    <rect x="128" y="304.5" width="21" height="2.5" fill="#2B3036" opacity=".5" />
+                  </g>
+                  <rect x="198" y="310" width="32" height="8" rx="2" fill="#474E55" />
+                  <rect x="212" y="300" width="4" height="12" fill="#474E55" />
+                  <circle cx="214" cy="276" r="25" fill="#86A9BD" />
+                  <path d="M200 262c7-8 17-5 19 3s-5 12-11 10-11-6-8-13zM219 283c6-2 12 2 10 8s-10 6-12 2 0-8 2-10z" fill="#A9C7A0" />
+                  <path d="M192 262a27 27 0 0 0 30 40" fill="none" stroke="#474E55" stroke-width="3" stroke-linecap="round" />
+
+                  <rect x="48" y="318" width="196" height="12" fill="#B58D63" />
+                  <rect x="48" y="330" width="196" height="5" fill="#000" opacity=".14" />
+
+                  <!-- Fach 2: Ordner und Bilderrahmen -->
+                  <g>
+                    <rect x="60" y="346" width="32" height="100" fill="#3D444B" /><rect x="67" y="360" width="18" height="34" fill="#F5F2EC" /><circle cx="76" cy="426" r="5" fill="#15181B" opacity=".55" />
+                    <rect x="94" y="346" width="32" height="100" fill="#3D444B" /><rect x="101" y="360" width="18" height="34" fill="#F5F2EC" /><circle cx="110" cy="426" r="5" fill="#15181B" opacity=".55" />
+                    <rect x="128" y="346" width="32" height="100" fill="#5B7083" /><rect x="135" y="360" width="18" height="34" fill="#F5F2EC" /><circle cx="144" cy="426" r="5" fill="#15181B" opacity=".45" />
+                    <rect x="162" y="346" width="32" height="100" fill="#7C917C" /><rect x="169" y="360" width="18" height="34" fill="#F5F2EC" /><circle cx="178" cy="426" r="5" fill="#15181B" opacity=".4" />
+                    <g stroke="#B8B2A6" stroke-width="2" stroke-linecap="round"><path d="M71 368h10M71 376h7M105 368h10M105 376h6M139 368h10M139 376h8M173 368h10M173 376h5" /></g>
+                  </g>
+                  <rect x="203" y="390" width="36" height="56" fill="#F5F2EC" />
+                  <rect x="208" y="395" width="26" height="40" fill="#B7C9D7" />
+                  <path d="M208 435v-12l9-10 7 7 5-5 5 6v14z" fill="#7C917C" />
+
+                  <rect x="48" y="446" width="196" height="12" fill="#B58D63" />
+                  <rect x="48" y="458" width="196" height="5" fill="#000" opacity=".14" />
+
+                  <!-- Fach 3: Kiste und eine einzelne Tasse -->
+                  <rect x="60" y="508" width="98" height="66" fill="#E3D7C2" />
+                  <rect x="56" y="498" width="106" height="14" rx="2" fill="#D2C4AB" />
+                  <rect x="93" y="530" width="32" height="18" fill="#F5F2EC" />
+                  <path d="M99 539h20" stroke="#B8B2A6" stroke-width="2" stroke-linecap="round" />
+                  <path d="M207 548h6a8 8 0 0 1 0 17h-6" fill="none" stroke="#FBF7EE" stroke-width="5" />
+                  <rect x="178" y="540" width="31" height="34" rx="4" fill="#FBF7EE" />
+                  <rect x="178" y="540" width="31" height="5" rx="2" fill="#E3DACB" />
+
+                  <rect x="48" y="574" width="196" height="12" fill="#B58D63" />
+                  <rect x="48" y="586" width="196" height="5" fill="#000" opacity=".14" />
+
+                  <!-- Fach 4: liegende Buecher und ein Geschenk -->
+                  <rect x="60" y="692" width="106" height="24" fill="#5B7083" />
+                  <rect x="66" y="670" width="94" height="22" fill="#E3D7C2" />
+                  <rect x="62" y="650" width="100" height="20" fill="#7C917C" />
+                  <rect x="72" y="677" width="26" height="6" fill="#B8A98E" />
+                  <rect x="182" y="656" width="54" height="60" fill="#56826A" />
+                  <rect x="205" y="656" width="8" height="60" fill="#F0E3C0" />
+                  <rect x="182" y="680" width="54" height="8" fill="#F0E3C0" />
+                  <path d="M209 656c-5-13-22-13-19-3 2 5 12 5 19 3zM209 656c5-13 22-13 19-3-2 5-12 5-19 3z" fill="#F0E3C0" />
+
+                  <!-- Oben auf dem Regal: kleiner Weihnachtsbaum -->
+                  <path d="M72 164h36l-4 26H76z" fill="#C9A46A" />
+                  <path d="M90 76l21 34h-11l18 29h-13l18 27H57l18-27H62l18-29H69z" fill="#3A6E52" />
+                  <circle cx="82" cy="134" r="4.5" fill="#b50034" /><circle cx="100" cy="150" r="4.5" fill="#E0B354" />
+                  <circle cx="93" cy="112" r="4" fill="#F5F2EC" /><circle cx="76" cy="158" r="4" fill="#E0B354" /><circle cx="108" cy="160" r="4" fill="#b50034" />
+                  <path d="M90 62l3.2 7.4 8 .7-6.1 5.2 1.9 7.8-7-4.2-7 4.2 1.9-7.8-6.1-5.2 8-.7z" fill="#E0B354" />
+
+                  <!-- Oben auf dem Regal: Efeutute, die an der Seite herunterhaengt -->
+                  <path d="M238 156c26 8 34 40 28 82s10 62 2 106" fill="none" stroke="#5C9468" stroke-width="3" stroke-linecap="round" />
+                  <g fill="#5C9468">
+                    <use href="#heartleaf" transform="translate(262 186) rotate(-40) scale(.4)" />
+                    <use href="#heartleaf" transform="translate(268 222) rotate(35) scale(.42)" />
+                    <use href="#heartleaf" transform="translate(266 262) rotate(-30) scale(.4)" />
+                    <use href="#heartleaf" transform="translate(272 300) rotate(40) scale(.38)" />
+                    <use href="#heartleaf" transform="translate(269 338) rotate(-10) scale(.36)" />
+                  </g>
+                  <g fill="#6FA67A">
+                    <use href="#heartleaf" transform="translate(196 146) rotate(-150) scale(.5)" />
+                    <use href="#heartleaf" transform="translate(212 142) rotate(175) scale(.55)" />
+                    <use href="#heartleaf" transform="translate(228 146) rotate(150) scale(.5)" />
+                  </g>
+                  <g fill="#5C9468">
+                    <use href="#heartleaf" transform="translate(188 152) rotate(-110) scale(.42)" />
+                    <use href="#heartleaf" transform="translate(236 152) rotate(110) scale(.42)" />
+                    <use href="#heartleaf" transform="translate(206 150) rotate(-170) scale(.4)" />
+                  </g>
+                  <path d="M186 152h54l-6 38h-42z" fill="#E9E1D3" />
+                  <rect x="182" y="146" width="62" height="11" rx="3" fill="#DDD3C2" />
+                </g>
+
+                <!-- ===== Bild an der Wand ===== -->
+                <g id="bild">
+                  <rect x="282" y="118" width="110" height="94" fill="#474E55" />
+                  <rect x="289" y="125" width="96" height="80" fill="#F5F2EC" />
+                  <rect x="299" y="135" width="76" height="60" fill="#C9D6DF" />
+                  <circle cx="356" cy="152" r="8" fill="#E0B354" />
+                  <path d="M299 195v-20l22-22 18 18 12-10 24 24v10z" fill="#7C917C" />
+                  <path d="M299 195v-10l16-8 22 8 38-6v16z" fill="#5B7083" opacity=".75" />
+                </g>
+
+                <!-- ===== Spur: Kalender 2027 mit einem markierten Tag ===== -->
+                <g id="spur-kalender">
+                  <rect x="296" y="255" width="100" height="142" rx="3" fill="#000" opacity=".1" />
+                  <circle cx="342" cy="246" r="3.5" fill="#474E55" />
+                  <rect x="292" y="250" width="100" height="142" rx="3" fill="#FCFBF8" />
+                  <path d="M292 253a3 3 0 0 1 3-3h94a3 3 0 0 1 3 3v37H292z" fill="#5E6663" />
+                  <text x="342" y="280" text-anchor="middle" font-size="26" font-weight="700" fill="#FCFBF8" letter-spacing="1.5">2027</text>
+                  <rect x="304" y="301" width="38" height="5" rx="2" fill="#B8B2A6" />
+                  <g fill="#D9D4CA">
+                    <rect x="304" y="316" width="7" height="7" /><rect x="316.6" y="316" width="7" height="7" /><rect x="329.2" y="316" width="7" height="7" /><rect x="341.8" y="316" width="7" height="7" /><rect x="354.4" y="316" width="7" height="7" /><rect x="367" y="316" width="7" height="7" /><rect x="379.6" y="316" width="7" height="7" />
+                    <rect x="304" y="330" width="7" height="7" /><rect x="316.6" y="330" width="7" height="7" /><rect x="329.2" y="330" width="7" height="7" /><rect x="341.8" y="330" width="7" height="7" /><rect x="354.4" y="330" width="7" height="7" /><rect x="367" y="330" width="7" height="7" /><rect x="379.6" y="330" width="7" height="7" />
+                    <rect x="304" y="344" width="7" height="7" /><rect x="316.6" y="344" width="7" height="7" /><rect x="329.2" y="344" width="7" height="7" /><rect x="341.8" y="344" width="7" height="7" /><rect x="367" y="344" width="7" height="7" /><rect x="379.6" y="344" width="7" height="7" />
+                    <rect x="304" y="358" width="7" height="7" /><rect x="316.6" y="358" width="7" height="7" /><rect x="329.2" y="358" width="7" height="7" /><rect x="341.8" y="358" width="7" height="7" /><rect x="354.4" y="358" width="7" height="7" /><rect x="367" y="358" width="7" height="7" /><rect x="379.6" y="358" width="7" height="7" />
+                    <rect x="304" y="372" width="7" height="7" /><rect x="316.6" y="372" width="7" height="7" /><rect x="329.2" y="372" width="7" height="7" />
+                  </g>
+                  <rect x="354.4" y="344" width="7" height="7" fill="#b50034" />
+                  <circle cx="357.9" cy="347.5" r="9.5" fill="none" stroke="#b50034" stroke-width="2.6" />
+                </g>
+
+                <!-- ===== Fenster ===== -->
+                <g id="fenster">
+                  <rect x="403" y="83" width="434" height="444" rx="4" fill="#D5CFC4" />
+                  <rect x="408" y="88" width="424" height="432" rx="3" fill="#F8F6F1" />
+                  <g clip-path="url(#c-glass)">
+                    <rect x="420" y="100" width="400" height="410" fill="url(#g-sky)" />
+                    <!-- Weihnachtsmann: fliegt beim Aufrufen der Seite einmal durch den Himmel.
+                         Ohne Animation steht er links neben dem Glas und ist nicht zu sehen
+                         (so auch in den Karten und auf der Postkarte). -->
+                    <g class="santa" transform="translate(240 206)"><g class="santa__bob"><g transform="rotate(-7) scale(.88)"><path d="M30 6Q52 2 74 4T111 1T148 -2" stroke="#6E5236" stroke-width="1.1" fill="none" /><g><path d="M5 27H40Q50 27 50 17" stroke="#E0B354" stroke-width="2.4" stroke-linecap="round" fill="none" /><path d="M12 21v6M34 21v6" stroke="#E0B354" stroke-width="2.2" stroke-linecap="round" /><circle cx="9" cy="1" r="9" fill="#5E7F6A" /><path d="M5 -7q4 -4 8 0" stroke="#E0B354" stroke-width="2" stroke-linecap="round" fill="none" /><rect x="16" y="-4" width="15" height="17" rx="6" fill="#b50034" /><circle cx="24.5" cy="-8.5" r="5.2" fill="#F0C9A8" /><path d="M19.6 -8Q24.5 2 29.6 -8Q24.5 -5 19.6 -8Z" fill="#FDFEFE" /><path d="M19 -10.5Q21 -19 29.5 -12Z" fill="#b50034" /><path d="M20.5 -15.5L12.5 -17" stroke="#b50034" stroke-width="3.4" stroke-linecap="round" /><circle cx="11.5" cy="-17.2" r="2.6" fill="#FDFEFE" /><path d="M18.6 -10.6H30" stroke="#FDFEFE" stroke-width="2.6" stroke-linecap="round" /><path d="M0 4Q0 0 4 0H9V12H36Q40 12 41 8H47Q48 22 38 22H9Q0 22 0 13Z" fill="#b50034" /><path d="M4 16H38" stroke="#E0B354" stroke-width="1.6" stroke-linecap="round" /></g><g transform="translate(76 6)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(113 3)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(150 0)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#b50034" /></g></g></g></g>
+                    <!-- Haus links -->
+                    <rect x="420" y="334" width="152" height="180" fill="#A9BAC8" />
+                    <path d="M408 340L496 286L584 340Z" fill="#FDFEFE" />
+                    <path d="M420 340h152v6H420z" fill="#93A6B5" />
+                    <g fill="#8FA3B3"><rect x="440" y="362" width="20" height="26" /><rect x="486" y="362" width="20" height="26" /><rect x="532" y="362" width="20" height="26" /><rect x="440" y="408" width="20" height="26" /><rect x="532" y="408" width="20" height="26" /></g>
+                    <rect x="486" y="408" width="20" height="26" fill="#F6DC9A" /><rect x="532" y="362" width="20" height="26" fill="#F6DC9A" opacity=".85" />
+                    <!-- Haus rechts -->
+                    <rect x="702" y="302" width="130" height="210" fill="#9DB0BF" />
+                    <rect x="772" y="268" width="16" height="30" fill="#8FA3B3" /><rect x="768" y="262" width="24" height="8" rx="4" fill="#FDFEFE" />
+                    <rect x="694" y="292" width="140" height="13" rx="6" fill="#FDFEFE" />
+                    <g fill="#869BAC"><rect x="722" y="326" width="22" height="28" /><rect x="772" y="326" width="22" height="28" /><rect x="772" y="374" width="22" height="28" /><rect x="722" y="422" width="22" height="28" /></g>
+                    <rect x="722" y="374" width="22" height="28" fill="#F6DC9A" /><rect x="772" y="422" width="22" height="28" fill="#F6DC9A" opacity=".85" />
+                    <!-- Tanne und kahler Baum -->
+                    <path d="M592 372l24 42h-13l21 38h-64l21-38h-13z" fill="#7E99A3" />
+                    <path d="M592 372l10 17c-6 3-14 3-20 0zM579 414c8 4 18 4 26 0l8 14c-14 5-28 5-42 0z" fill="#FDFEFE" />
+                    <rect x="588" y="452" width="8" height="30" fill="#7F919F" />
+                    <path d="M652 510V404M652 446l-26-30M652 424l24-32M652 404l-13-34M652 404l12-38M628 418l-14-5M676 392l13-9" stroke="#7F919F" stroke-width="5" stroke-linecap="round" fill="none" />
+                    <g fill="#FDFEFE"><ellipse cx="634" cy="424" rx="9" ry="3" transform="rotate(48 634 424)" /><ellipse cx="666" cy="404" rx="9" ry="3" transform="rotate(-52 666 404)" /><ellipse cx="644" cy="384" rx="7" ry="2.6" transform="rotate(68 644 384)" /></g>
+                    <!-- Schnee am Boden -->
+                    <path d="M420 478c60-14 120-10 200-2s140 6 200-6v44H420z" fill="#F2F6F9" />
+                    <!-- fallender Schnee -->
+                    <g class="snow"><use href="#flakes" /></g>
+                    <g class="snow snow--b"><use href="#flakes" /></g>
+                    <!-- Schnee aussen auf dem Sims -->
+                    <path d="M420 512v-11c40-8 70 2 110-2s80-8 130-2 100 4 160-2v17z" fill="#fff" />
+                    <!-- Spiegelung im Glas -->
+                    <path d="M420 100h76L420 252z" fill="#fff" opacity=".1" />
+                    <path d="M704 100h44L566 510h-44z" fill="#fff" opacity=".06" />
+                  </g>
+                  <!-- Sprossen -->
+                  <rect x="613" y="100" width="14" height="410" fill="#F8F6F1" />
+                  <rect x="420" y="232" width="400" height="10" fill="#F8F6F1" />
+                  <path d="M613 100v410M627 100v410M420 232h400M420 242h400" stroke="#D9D3C8" stroke-width="1.2" fill="none" />
+                  <rect x="601" y="340" width="7" height="26" rx="3" fill="#C9C2B5" /><rect x="632" y="340" width="7" height="26" rx="3" fill="#C9C2B5" />
+
+                  <!-- Stern im Fenster -->
+                  <path d="M722 100v52" stroke="#8A8479" stroke-width="1.5" />
+                  <circle cx="722" cy="180" r="62" fill="url(#g-glow)" />
+                  <path d="M722 150 729.3 169.9 750.5 170.7 733.9 183.9 739.6 204.3 722 192.5 704.4 204.3 710.1 183.9 693.5 170.7 714.7 169.9Z" fill="#F7D987" />
+                  <path d="M722 150 729.3 169.9 750.5 170.7 733.9 183.9 722 180Z" fill="#FBE7AE" />
+
+                  <!-- Fensterbank -->
+                  <rect x="392" y="516" width="456" height="16" rx="2" fill="#F8F6F1" />
+                  <rect x="398" y="532" width="444" height="6" fill="#D5CFC4" />
+
+                  <!-- Sukkulente -->
+                  <path d="M456 492c-11-6-19-19-15-26 9 3 13 13 15 26zM456 492c11-6 19-19 15-26-9 3-13 13-15 26zM456 494c-4-13-4-28 0-35 4 7 4 22 0 35z" fill="#7FAE84" />
+                  <path d="M437 490h38l-5 26h-28z" fill="#C9A46A" />
+
+                  <!-- Schwibbogen -->
+                  <g fill="url(#g-glow)"><circle cx="595" cy="470" r="14" /><circle cx="578.5" cy="453" r="14" /><circle cx="556" cy="447" r="14" /><circle cx="533.5" cy="453" r="14" /><circle cx="517" cy="470" r="14" /></g>
+                  <path d="M514 508a42 42 0 0 1 84 0" fill="none" stroke="#B58D63" stroke-width="7" />
+                  <path d="M530 508l9-20 9 20zM556 508l10-26 10 26z" fill="#9C7650" />
+                  <path d="M544 480l1.6 3.6 3.9.4-3 2.6.9 3.8-3.4-2-3.4 2 .9-3.8-3-2.6 3.9-.4z" fill="#9C7650" />
+                  <rect x="504" y="506" width="104" height="10" rx="2" fill="#B58D63" />
+                  <g fill="#FBF7EE"><rect x="593" y="474" width="4" height="10" /><rect x="576.5" y="457" width="4" height="10" /><rect x="554" y="451" width="4" height="10" /><rect x="531.5" y="457" width="4" height="10" /><rect x="515" y="474" width="4" height="10" /></g>
+                  <g fill="#FFD56B"><ellipse cx="595" cy="470" rx="2.6" ry="4.2" /><ellipse cx="578.5" cy="453" rx="2.6" ry="4.2" /><ellipse cx="556" cy="447" rx="2.6" ry="4.2" /><ellipse cx="533.5" cy="453" rx="2.6" ry="4.2" /><ellipse cx="517" cy="470" rx="2.6" ry="4.2" /></g>
+
+                  <!-- Lichterkette -->
+                  <path d="M398 96Q455 138 510 104Q565 138 620 104Q675 138 730 104Q785 138 842 96V178" fill="none" stroke="#5E6663" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <g>
+                    <g class="bulb"><circle cx="426" cy="121" r="19" fill="url(#g-glow)" /><ellipse cx="426" cy="121" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="454" cy="128" r="19" fill="url(#g-glow)" /><ellipse cx="454" cy="128" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="482" cy="125" r="19" fill="url(#g-glow)" /><ellipse cx="482" cy="125" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="510" cy="113" r="19" fill="url(#g-glow)" /><ellipse cx="510" cy="113" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="538" cy="126" r="19" fill="url(#g-glow)" /><ellipse cx="538" cy="126" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="565" cy="130" r="19" fill="url(#g-glow)" /><ellipse cx="565" cy="130" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="592" cy="126" r="19" fill="url(#g-glow)" /><ellipse cx="592" cy="126" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="620" cy="113" r="19" fill="url(#g-glow)" /><ellipse cx="620" cy="113" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="648" cy="126" r="19" fill="url(#g-glow)" /><ellipse cx="648" cy="126" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="675" cy="130" r="19" fill="url(#g-glow)" /><ellipse cx="675" cy="130" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="702" cy="126" r="19" fill="url(#g-glow)" /><ellipse cx="702" cy="126" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="730" cy="113" r="19" fill="url(#g-glow)" /><ellipse cx="730" cy="113" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="758" cy="125" r="19" fill="url(#g-glow)" /><ellipse cx="758" cy="125" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="785" cy="128" r="19" fill="url(#g-glow)" /><ellipse cx="785" cy="128" rx="5" ry="7" fill="#FFDE8E" /></g>
+                    <g class="bulb"><circle cx="814" cy="121" r="19" fill="url(#g-glow)" /><ellipse cx="814" cy="121" rx="5" ry="7" fill="#FFDE8E" /></g>
+                  </g>
+                </g>
+
+                <!-- ===== Zwei Kaffeetassen (nur Kulisse) ===== -->
+                <g id="tassen">
+                  <path d="M708 487h-6a9 9 0 0 0 0 18h6" fill="none" stroke="#E0B354" stroke-width="5" />
+                  <path d="M706 478h38v30a8 8 0 0 1-8 8h-22a8 8 0 0 1-8-8z" fill="#E0B354" />
+                  <rect x="706" y="478" width="38" height="5" fill="#EBC777" />
+                  <path d="M788 487h6a9 9 0 0 1 0 18h-6" fill="none" stroke="#5B7083" stroke-width="5" />
+                  <path d="M752 478h38v30a8 8 0 0 1-8 8h-22a8 8 0 0 1-8-8z" fill="#5B7083" />
+                  <rect x="752" y="478" width="38" height="5" fill="#7389A0" />
+                </g>
+
+                <!-- ===== Heizung ===== -->
+                <g id="heizung">
+                  <path d="M470 674v28M736 674v28" stroke="#C9C2B5" stroke-width="5" />
+                  <rect x="452" y="566" width="302" height="110" rx="8" fill="#F5F2EC" />
+                  <g stroke="#DAD4C9" stroke-width="3" stroke-linecap="round"><path d="M474 578v86M496 578v86M518 578v86M540 578v86M562 578v86M584 578v86M606 578v86M628 578v86M650 578v86M672 578v86M694 578v86M716 578v86M738 578v86" /></g>
+                  <rect x="752" y="582" width="12" height="8" fill="#C9C2B5" />
+                  <circle cx="770" cy="586" r="9" fill="#C9C2B5" />
+                </g>
+
+                <!-- ===== Bueropflanze mit neuem Trieb (nur Kulisse, klein in der Ecke unter dem Kalender) ===== -->
+                <g id="pflanze" transform="translate(346 742) scale(.6) translate(-886 -742)">
+                  <ellipse cx="886" cy="743" rx="54" ry="7" fill="#000" opacity=".08" />
+                  <path d="M886 644C884 560 890 470 886 350" stroke="#6E5C40" stroke-width="5" fill="none" stroke-linecap="round" />
+                  <use href="#leaf" fill="#2F5D46" transform="translate(886 618) rotate(-8) scale(1.15)" />
+                  <use href="#leaf" fill="#3A6E52" transform="translate(886 596) rotate(-172) scale(1.2)" />
+                  <use href="#leaf" fill="#3A6E52" transform="translate(887 560) rotate(-22) scale(1.25)" />
+                  <use href="#leaf" fill="#2F5D46" transform="translate(887 532) rotate(-160) scale(1.25)" />
+                  <use href="#leaf" fill="#2F5D46" transform="translate(888 494) rotate(-32) scale(1.2)" />
+                  <use href="#leaf" fill="#3A6E52" transform="translate(888 468) rotate(-150) scale(1.2)" />
+                  <use href="#leaf" fill="#3A6E52" transform="translate(888 432) rotate(-42) scale(1.1)" />
+                  <use href="#leaf" fill="#2F5D46" transform="translate(887 408) rotate(-140) scale(1.05)" />
+                  <use href="#leaf" fill="#2F5D46" transform="translate(887 384) rotate(-56) scale(.92)" />
+                  <use href="#leaf" fill="#3A6E52" transform="translate(886 368) rotate(-126) scale(.82)" />
+                  <!-- der neue Trieb -->
+                  <use href="#leaf" fill="#B4DA78" transform="translate(886 356) rotate(-84) scale(.66)" />
+                  <path d="M886 356c-7-9-9-20-5-30 5 8 7 19 5 30z" fill="#CBE89A" />
+                  <path d="M848 650h76l-8 92h-60z" fill="#E9E1D3" />
+                  <path d="M902 650h22l-8 92h-18z" fill="#000" opacity=".06" />
+                  <rect x="842" y="640" width="88" height="14" rx="4" fill="#DDD3C2" />
+                </g>
+
+                <!-- ===== Weihnachtsbaum mit Geschenken ===== -->
+                <g id="tannenbaum">
+                  <ellipse cx="884" cy="743" rx="92" ry="8" fill="#000" opacity=".08" />
+                  <rect x="878" y="664" width="12" height="36" fill="#6E5C40" />
+                  <path d="M852 700h64l-6 42h-52z" fill="#B58D63" /><path d="M898 700h18l-6 42h-14z" fill="#000" opacity=".08" />
+                  <path d="M853 712h62M855 724h58M857 735h54" stroke="#9A7548" stroke-width="2" fill="none" />
+                  <rect x="848" y="694" width="72" height="10" rx="3" fill="#A07B52" />
+                  <circle cx="884" cy="322" r="40" fill="url(#g-glow)" opacity=".8" />
+                  <path d="M884 520L972 676Q957.3 686 942.7 676Q928 686 913.3 676Q898.7 686 884 676Q869.3 686 854.7 676Q840 686 825.3 676Q810.7 686 796 676Z" fill="#2F5D46" /><path d="M884 520L972 676Q957.3 686 942.7 676Q928 686 913.3 676Q898.7 686 884 676Z" fill="#000" opacity=".09" /><path d="M884 450L956 606Q944 616 932 606Q920 616 908 606Q896 616 884 606Q872 616 860 606Q848 616 836 606Q824 616 812 606Z" fill="#356A4E" /><path d="M884 450L956 606Q944 616 932 606Q920 616 908 606Q896 616 884 606Z" fill="#000" opacity=".09" /><path d="M884 390L940 532Q926 542 912 532Q898 542 884 532Q870 542 856 532Q842 542 828 532Z" fill="#2F5D46" /><path d="M884 390L940 532Q926 542 912 532Q898 542 884 532Z" fill="#000" opacity=".09" /><path d="M884 338L924 462Q914 472 904 462Q894 472 884 462Q874 472 864 462Q854 472 844 462Z" fill="#356A4E" /><path d="M884 338L924 462Q914 472 904 462Q894 472 884 462Z" fill="#000" opacity=".09" />
+                  <path d="M806 640Q884 674 962 648M822 574Q884 602 944 578M836 504Q884 528 930 508M853 438Q884 454 915 440" fill="none" stroke="#1E3F31" stroke-width="1.6" stroke-linecap="round" />
+                  <g><g class="bulb"><circle cx="827.8" cy="651.3" r="13" fill="url(#g-glow)" /><ellipse cx="827.8" cy="651.3" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="865.3" cy="660.2" r="13" fill="url(#g-glow)" /><ellipse cx="865.3" cy="660.2" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="902.7" cy="662.1" r="13" fill="url(#g-glow)" /><ellipse cx="902.7" cy="662.1" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="940.2" cy="657.1" r="13" fill="url(#g-glow)" /><ellipse cx="940.2" cy="657.1" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="841.8" cy="584.6" r="13" fill="url(#g-glow)" /><ellipse cx="841.8" cy="584.6" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="883.5" cy="592" r="13" fill="url(#g-glow)" /><ellipse cx="883.5" cy="592" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="924.7" cy="587.3" r="13" fill="url(#g-glow)" /><ellipse cx="924.7" cy="587.3" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="855.1" cy="514.8" r="13" fill="url(#g-glow)" /><ellipse cx="855.1" cy="514.8" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="883.5" cy="520" r="13" fill="url(#g-glow)" /><ellipse cx="883.5" cy="520" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="911.5" cy="517.2" r="13" fill="url(#g-glow)" /><ellipse cx="911.5" cy="517.2" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="870.4" cy="447.6" r="13" fill="url(#g-glow)" /><ellipse cx="870.4" cy="447.6" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="897.6" cy="448.5" r="13" fill="url(#g-glow)" /><ellipse cx="897.6" cy="448.5" rx="3.2" ry="4.4" fill="#FFE7A8" /></g></g>
+                  <rect x="848" y="607.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="850" cy="618" r="7.5" fill="#b50034" /><circle cx="847.6" cy="615.4" r="2" fill="#fff" opacity=".45" /><rect x="904" y="551.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="906" cy="562" r="7.5" fill="#b50034" /><circle cx="903.6" cy="559.4" r="2" fill="#fff" opacity=".45" /><rect x="865" y="479.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="867" cy="490" r="7.5" fill="#b50034" /><circle cx="864.6" cy="487.4" r="2" fill="#fff" opacity=".45" /><rect x="895" y="414.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="897" cy="424" r="6.5" fill="#b50034" /><circle cx="894.6" cy="421.4" r="2" fill="#fff" opacity=".45" /><rect x="920" y="623.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="922" cy="634" r="7.5" fill="#E9B949" /><circle cx="919.6" cy="631.4" r="2" fill="#fff" opacity=".45" /><rect x="856" y="541.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="858" cy="552" r="7.5" fill="#E9B949" /><circle cx="855.6" cy="549.4" r="2" fill="#fff" opacity=".45" /><rect x="901" y="474.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="903" cy="484" r="6.5" fill="#E9B949" /><circle cx="900.6" cy="481.4" r="2" fill="#fff" opacity=".45" /><rect x="834" y="650.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="836" cy="660" r="6.5" fill="#FBF7EE" /><circle cx="833.6" cy="657.4" r="2" fill="#fff" opacity=".45" /><rect x="884" y="641.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="886" cy="652" r="7.5" fill="#FBF7EE" /><circle cx="883.6" cy="649.4" r="2" fill="#fff" opacity=".45" /><rect x="929" y="586.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="931" cy="596" r="6.5" fill="#FBF7EE" /><circle cx="928.6" cy="593.4" r="2" fill="#fff" opacity=".45" /><rect x="871" y="387" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="873" cy="396" r="6" fill="#FBF7EE" /><circle cx="870.6" cy="393.4" r="2" fill="#fff" opacity=".45" />
+                  <path d="M884 299L889.7 314.2L905.9 314.9L893.2 325L897.5 340.6L884 331.7L870.5 340.6L874.8 325L862.1 314.9L878.3 314.2Z" fill="#F0BE48" />
+                  <path d="M884 299L889.7 314.2L905.9 314.9L893.2 325L884 322Z" fill="#F8D986" />
+                  <!-- Geschenke -->
+                  <rect x="790" y="696" width="52" height="46" fill="#b50034" /><rect x="822.2" y="696" width="19.8" height="46" fill="#000" opacity=".07" /><rect x="812" y="696" width="8" height="46" fill="#F2CE7A" /><rect x="787" y="687" width="58" height="10" rx="1.5" fill="#9c0a31" /><rect x="812" y="687" width="8" height="10" fill="#F2CE7A" /><path d="M816 687c-4-10-17-13-18-5 0 6 10 7 18 5zM816 687c4-10 17-13 18-5 0 6-10 7-18 5z" fill="#F2CE7A" /><circle cx="816" cy="686" r="3.4" fill="#F2CE7A" /><circle cx="816" cy="686" r="3.4" fill="#000" opacity=".12" />
+                  <rect x="922" y="708" width="48" height="34" fill="#F3EDE0" /><rect x="951.8" y="708" width="18.2" height="34" fill="#000" opacity=".07" /><rect x="942" y="708" width="8" height="34" fill="#56826A" /><rect x="919" y="699" width="54" height="10" rx="1.5" fill="#E3DACB" /><rect x="942" y="699" width="8" height="10" fill="#56826A" /><path d="M946 699c-4-10-17-13-18-5 0 6 10 7 18 5zM946 699c4-10 17-13 18-5 0 6-10 7-18 5z" fill="#56826A" /><circle cx="946" cy="698" r="3.4" fill="#56826A" /><circle cx="946" cy="698" r="3.4" fill="#000" opacity=".12" />
+                  <rect x="838" y="718" width="36" height="24" fill="#56826A" /><rect x="860.3" y="718" width="13.7" height="24" fill="#000" opacity=".07" /><rect x="852" y="718" width="8" height="24" fill="#b50034" /><rect x="835" y="709" width="42" height="10" rx="1.5" fill="#487259" /><rect x="852" y="709" width="8" height="10" fill="#b50034" />
+                </g>
+
+                <!-- ===== Papiersterne an der Decke ===== -->
+                <g id="papiersterne">
+                  <path d="M872 0V105" stroke="#8A8479" stroke-width="1.5" />
+                  <polygon points="872,105 877.4,119 891.1,112.9 885,126.6 899,132 885,137.4 891.1,151.1 877.4,145 872,159 866.6,145 852.9,151.1 859,137.4 845,132 859,126.6 852.9,112.9 866.6,119" fill="#b50034" />
+                  <path d="M872 132L872 105L877.4 119ZM872 132L891.1 112.9L885 126.6ZM872 132L899 132L885 137.4ZM872 132L891.1 151.1L877.4 145ZM872 132L872 159L866.6 145ZM872 132L852.9 151.1L859 137.4ZM872 132L845 132L859 126.6ZM872 132L852.9 112.9L866.6 119Z" fill="rgba(255,255,255,.2)" />
+                  <path d="M928 0V194" stroke="#8A8479" stroke-width="1.5" />
+                  <polygon points="931.8,194.4 933.7,205.3 944.6,202.8 938.2,211.9 947.6,217.8 936.7,219.7 939.2,230.6 930.1,224.2 924.2,233.6 922.3,222.7 911.4,225.2 917.8,216.1 908.4,210.2 919.3,208.3 916.8,197.4 925.9,203.8" fill="#FBF7EE" stroke="#E3DACB" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M928 214L931.8 194.4L933.7 205.3ZM928 214L944.6 202.8L938.2 211.9ZM928 214L947.6 217.8L936.7 219.7ZM928 214L939.2 230.6L930.1 224.2ZM928 214L924.2 233.6L922.3 222.7ZM928 214L911.4 225.2L917.8 216.1ZM928 214L908.4 210.2L919.3 208.3ZM928 214L916.8 197.4L925.9 203.8Z" fill="rgba(31,35,39,.07)" />
+                  <path d="M957 0V83" stroke="#8A8479" stroke-width="1.5" />
+                  <polygon points="958.3,83.1 960.6,91.1 968.5,88.4 964.4,95.7 971.9,99.3 963.9,101.6 966.6,109.5 959.3,105.4 955.7,112.9 953.4,104.9 945.5,107.6 949.6,100.3 942.1,96.7 950.1,94.4 947.4,86.5 954.7,90.6" fill="#E9B949" />
+                  <path d="M957 98L958.3 83.1L960.6 91.1ZM957 98L968.5 88.4L964.4 95.7ZM957 98L971.9 99.3L963.9 101.6ZM957 98L966.6 109.5L959.3 105.4ZM957 98L955.7 112.9L953.4 104.9ZM957 98L945.5 107.6L949.6 100.3ZM957 98L942.1 96.7L950.1 94.4ZM957 98L947.4 86.5L954.7 90.6Z" fill="rgba(255,255,255,.28)" />
+                </g>
+
+                <!-- ===== Haengelampe ===== -->
+                <path d="M1180 0V66" stroke="#474E55" stroke-width="3" />
+                <path d="M1148 106c0-27 15-44 32-44s32 17 32 44z" fill="#474E55" />
+                <ellipse cx="1180" cy="106" rx="32" ry="4.5" fill="#2B3035" />
+
+                <!-- ===== Tannengirlande mit Lichtern und Schleifen ===== -->
+                <g id="girlande">
+                  <path d="M1000 34Q1100 92 1200 34Q1300 92 1400 34Q1500 92 1600 34" fill="none" stroke="#2F5D46" stroke-width="15" stroke-linecap="round" />
+                  <path d="M1000 34Q1100 92 1200 34Q1300 92 1400 34Q1500 92 1600 34" fill="none" stroke="#3F7A5A" stroke-width="15" stroke-dasharray="5 11" />
+                  <path d="M1000 34Q1100 92 1200 34Q1300 92 1400 34Q1500 92 1600 34" fill="none" stroke="#244B38" stroke-width="5" stroke-dasharray="3 13" stroke-dashoffset="7" />
+                  <g><g class="bulb"><circle cx="1036" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1036" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1068" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1068" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1100" cy="72" r="15" fill="url(#g-glow)" /><ellipse cx="1100" cy="72" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1132" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1132" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1164" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1164" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1236" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1236" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1268" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1268" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1300" cy="72" r="15" fill="url(#g-glow)" /><ellipse cx="1300" cy="72" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1332" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1332" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1364" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1364" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1436" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1436" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1468" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1468" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1500" cy="72" r="15" fill="url(#g-glow)" /><ellipse cx="1500" cy="72" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1532" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1532" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1564" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1564" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g></g>
+                  <path d="M1000 34l-11 24 7-4 3 8 5-26zM1000 34l11 24-7-4-3 8-5-26z" fill="#8a0026" /><path d="M1000 34c-6-14-25-17-27-5-1 10 14 11 27 5zM1000 34c6-14 25-17 27-5 1 10-14 11-27 5z" fill="#b50034" /><circle cx="1000" cy="34" r="5" fill="#8a0026" /><path d="M1200 34l-11 24 7-4 3 8 5-26zM1200 34l11 24-7-4-3 8-5-26z" fill="#8a0026" /><path d="M1200 34c-6-14-25-17-27-5-1 10 14 11 27 5zM1200 34c6-14 25-17 27-5 1 10-14 11-27 5z" fill="#b50034" /><circle cx="1200" cy="34" r="5" fill="#8a0026" /><path d="M1400 34l-11 24 7-4 3 8 5-26zM1400 34l11 24-7-4-3 8-5-26z" fill="#8a0026" /><path d="M1400 34c-6-14-25-17-27-5-1 10 14 11 27 5zM1400 34c6-14 25-17 27-5 1 10-14 11-27 5z" fill="#b50034" /><circle cx="1400" cy="34" r="5" fill="#8a0026" />
+                </g>
+
+                <!-- ===== Pinnwand ===== -->
+                <g id="pinnwand">
+                  <rect x="986" y="146" width="168" height="158" rx="3" fill="#B58D63" />
+                  <rect x="994" y="154" width="152" height="142" fill="#D8B98B" />
+                  <g transform="rotate(-4 1031 188)">
+                    <rect x="1004" y="166" width="54" height="46" fill="#FCFBF8" />
+                    <rect x="1009" y="171" width="44" height="29" fill="#9DB7C6" />
+                    <path d="M1009 200v-9l12-10 10 8 8-5 14 11v5z" fill="#56826A" />
+                  </g>
+                  <rect x="1078" y="166" width="34" height="34" fill="#F3D56B" transform="rotate(5 1095 183)" />
+                  <path d="M1085 178h20M1085 186h14" stroke="#A98F2E" stroke-width="2" stroke-linecap="round" transform="rotate(5 1095 183)" />
+                  <!-- Liste mit noch offenen Kaestchen -->
+                  <rect x="1094" y="212" width="44" height="74" fill="#FCFBF8" />
+                  <g fill="none" stroke="#8A949C" stroke-width="1.6"><rect x="1100" y="222" width="8" height="8" /><rect x="1100" y="237" width="8" height="8" /><rect x="1100" y="252" width="8" height="8" /><rect x="1100" y="267" width="8" height="8" /></g>
+                  <path d="M1113 226h18M1113 241h13M1113 256h19M1113 271h11" stroke="#B8B2A6" stroke-width="2.4" stroke-linecap="round" />
+                  <!-- Weihnachtskarte -->
+                  <g transform="rotate(3 1040 250)">
+                    <rect x="1006" y="228" width="66" height="46" fill="#56826A" />
+                    <path d="M1039 236l9 14h-5l7 12h-22l7-12h-5z" fill="#F5F2EC" />
+                    <circle cx="1018" cy="240" r="2" fill="#F5F2EC" /><circle cx="1060" cy="246" r="2" fill="#F5F2EC" /><circle cx="1056" cy="264" r="1.6" fill="#F5F2EC" /><circle cx="1016" cy="262" r="1.6" fill="#F5F2EC" />
+                  </g>
+                  <circle cx="1030" cy="170" r="3.6" fill="#474E55" /><circle cx="1096" cy="170" r="3.6" fill="#b50034" /><circle cx="1116" cy="216" r="3.6" fill="#5B7083" /><circle cx="1040" cy="231" r="3.6" fill="#E0B354" />
+                </g>
+
+                <!-- ===== Wanduhr ===== -->
+                <circle cx="1222" cy="222" r="44" fill="#474E55" />
+                <circle cx="1222" cy="222" r="37" fill="#FBF9F4" />
+                <path d="M1222 190v8M1222 246v8M1190 222h8M1246 222h8" stroke="#8A949C" stroke-width="3" stroke-linecap="round" />
+                <!-- fuenf vor zwoelf -->
+                <path d="M1222 222L1221.3 206.0" stroke="#1F2327" stroke-width="4.6" stroke-linecap="round" fill="none" />
+                <path d="M1222 222L1209.0 199.5" stroke="#1F2327" stroke-width="3.4" stroke-linecap="round" fill="none" />
+                <circle cx="1222" cy="222" r="4" fill="#1F2327" />
+
+                <!-- ===== Spur: Whiteboard voller abgehakter Punkte ===== -->
+                <g id="spur-whiteboard">
+                  <rect x="1295" y="140" width="270" height="194" rx="5" fill="#000" opacity=".07" />
+                  <rect x="1292" y="136" width="270" height="194" rx="5" fill="#CBD2D8" />
+                  <rect x="1300" y="144" width="254" height="178" rx="2" fill="#FDFDFB" />
+                  <text x="1318" y="176" font-size="21" font-weight="700" fill="#39414A" letter-spacing=".5">2026</text>
+                  <path d="M1316 184c16-3 34 3 56 0" stroke="#39414A" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                  <g fill="none" stroke="#8A949C" stroke-width="1.8">
+                    <rect x="1318" y="196" width="12" height="12" /><rect x="1318" y="216" width="12" height="12" /><rect x="1318" y="236" width="12" height="12" /><rect x="1318" y="256" width="12" height="12" /><rect x="1318" y="276" width="12" height="12" /><rect x="1318" y="296" width="12" height="12" />
+                  </g>
+                  <g fill="none" stroke="#3F9467" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1320 202l4 5 10-13M1320 222l4 5 10-13M1320 242l4 5 10-13M1320 262l4 5 10-13M1320 282l4 5 10-13M1320 302l4 5 10-13" />
+                  </g>
+                  <g stroke="#9AA3AA" stroke-width="3.2" stroke-linecap="round">
+                    <path d="M1342 202h150M1342 222h108M1342 242h172M1342 262h92M1342 282h140M1342 302h118" />
+                  </g>
+                  <path d="M1522 160l3.4 7.6 8.3.8-6.3 5.5 1.9 8.1-7.3-4.3-7.3 4.3 1.9-8.1-6.3-5.5 8.3-.8z" fill="none" stroke="#E0B354" stroke-width="2.4" stroke-linejoin="round" />
+                  <rect x="1312" y="330" width="230" height="7" rx="2" fill="#B5BDC4" />
+                  <rect x="1330" y="324" width="30" height="6" rx="2" fill="#3F9467" /><rect x="1366" y="324" width="30" height="6" rx="2" fill="#39414A" />
+                  <rect x="1488" y="320" width="34" height="10" rx="2" fill="#7C8FA0" />
+                </g>
+
+                <!-- ===== Schreibtisch ===== -->
+                <g id="schreibtisch">
+                  <ellipse cx="1185" cy="739" rx="222" ry="8" fill="#000" opacity=".06" />
+                  <!-- Papierkorb und Karton unter dem Tisch -->
+                  <circle cx="1062" cy="664" r="10" fill="#F5F2EC" /><circle cx="1080" cy="659" r="12" fill="#FBF7EE" /><circle cx="1094" cy="666" r="8" fill="#EDE7DB" />
+                  <path d="M1040 668h64l-8 70h-48z" fill="#8C959C" />
+                  <path d="M1052 672l5 62M1066 672l2 62M1080 672l-2 62M1093 672l-5 62M1042 690h60M1044 712h56" stroke="#737C84" stroke-width="1.6" fill="none" />
+                  <rect x="1140" y="676" width="104" height="62" fill="#C9A46A" />
+                  <rect x="1140" y="676" width="104" height="10" fill="#B8935A" />
+                  <rect x="1185" y="676" width="14" height="30" fill="#E3D2AF" />
+                  <!-- Rollcontainer -->
+                  <rect x="1272" y="556" width="112" height="182" fill="#F5F2EC" />
+                  <path d="M1272 616h112M1272 676h112" stroke="#D5CFC4" stroke-width="2" />
+                  <g fill="#B9B2A6"><rect x="1314" y="582" width="28" height="5" rx="2" /><rect x="1314" y="642" width="28" height="5" rx="2" /><rect x="1314" y="703" width="28" height="5" rx="2" /></g>
+                  <rect x="990" y="556" width="14" height="182" fill="#A9825A" />
+                  <rect x="972" y="540" width="426" height="16" rx="2" fill="#C9A77C" />
+                  <rect x="972" y="552" width="426" height="4" fill="#A9825A" />
+
+                  <!-- Schreibtischlampe -->
+                  <rect x="982" y="533" width="40" height="7" rx="3" fill="#474E55" />
+                  <path d="M1002 533L994 452L1046 416" stroke="#474E55" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="994" cy="452" r="5" fill="#2B3035" />
+                  <path d="M1038 402l36 8-11 34-36-22z" fill="#474E55" />
+                  <path d="M1027 422l36 22-3 4-35-21z" fill="#2B3035" />
+
+                  <!-- Tischkalender ohne Datum (nur Kulisse) -->
+                  <rect x="1030" y="478" width="54" height="62" rx="3" fill="#5E6663" />
+                  <rect x="1036" y="494" width="42" height="42" fill="#FCFBF8" />
+                  <rect x="1046" y="484" width="22" height="4" rx="2" fill="#FCFBF8" opacity=".75" />
+                  <g fill="#D9D4CA"><rect x="1041" y="501" width="6" height="6" /><rect x="1050" y="501" width="6" height="6" /><rect x="1059" y="501" width="6" height="6" /><rect x="1068" y="501" width="6" height="6" /><rect x="1041" y="511" width="6" height="6" /><rect x="1050" y="511" width="6" height="6" /><rect x="1059" y="511" width="6" height="6" /><rect x="1068" y="511" width="6" height="6" /><rect x="1041" y="521" width="6" height="6" /><rect x="1050" y="521" width="6" height="6" /><rect x="1059" y="521" width="6" height="6" /></g>
+
+                  <!-- Monitor -->
+                  <rect x="1182" y="504" width="16" height="28" fill="#474E55" />
+                  <rect x="1148" y="529" width="84" height="11" rx="4" fill="#474E55" />
+                  <rect x="1090" y="378" width="200" height="128" rx="7" fill="#2B3035" />
+                  <rect x="1098" y="386" width="184" height="104" rx="2" fill="#39414A" />
+                  <path d="M1098 386h72l-52 104h-20z" fill="#fff" opacity=".05" />
+                  <rect x="1078" y="366" width="26" height="26" fill="#F3D56B" transform="rotate(-7 1091 379)" />
+                  <path d="M1083 376h16M1083 383h10" stroke="#A98F2E" stroke-width="1.8" stroke-linecap="round" transform="rotate(-7 1091 379)" />
+                  <rect x="1076" y="430" width="24" height="24" fill="#F7E39A" transform="rotate(5 1088 442)" />
+                  <rect x="1112" y="532" width="140" height="8" rx="3" fill="#DCD6CB" />
+                  <rect x="1262" y="531" width="22" height="9" rx="4" fill="#DCD6CB" />
+
+                  <!-- einzelne Tasse -->
+                  <path d="M1380 511h6a8 8 0 0 1 0 17h-6" fill="none" stroke="#1B1E22" stroke-width="5" />
+                  <rect x="1344" y="500" width="38" height="40" rx="4" fill="#1B1E22" />
+                  <!-- MLG-Logo auf der Tasse (weiss, aus logo-white-bold.svg) -->
+                  <g id="tassenlogo" transform="translate(1347.70 514.54) scale(0.10098)" fill="#fff">
+                    <path d="M302.059,64.913L293.891,8.134L236.69,0.066L302.059,0.066L302.059,64.913Z M287.625,64.906L281.26,20.665L236.69,14.375L287.625,14.375L287.625,64.906Z M274.971,64.942L270.186,31.681L236.685,26.958L274.971,26.958L274.971,64.942Z" />
+                    <path d="M1.29,14.607L7.204,14.607L14.301,35.646L14.373,35.646L21.254,14.607L27.276,14.607L27.276,41.13L22.939,41.13L22.939,21.345L22.868,21.345C22.473,23.173 21.9,24.893 21.291,26.757L16.129,41.13L12.15,41.13L7.025,26.757C6.38,24.858 5.985,23.71 5.412,21.166L5.34,21.166L5.34,41.13L1.29,41.13L1.29,14.607Z M34.725,31.453L34.725,14.607L39.206,14.607L39.206,31.058C39.206,35.109 40.962,37.51 45.048,37.51C49.098,37.51 50.855,35.18 50.855,31.094L50.855,14.607L55.263,14.607L55.263,31.417C55.263,37.439 51.858,41.56 45.012,41.56C37.7,41.56 34.725,37.474 34.725,31.453Z M62.712,14.607L67.265,14.607L79.81,33.532L79.881,33.532L79.881,14.607L84.039,14.607L84.039,41.13L79.953,41.13L66.942,21.811L66.87,21.811L66.87,41.13L62.712,41.13L62.712,14.607Z M92.133,14.607h4.517v26.523h-4.517Z M103.458,27.796C103.458,18.908 108.44,14.105 115.107,14.105C121.271,14.105 124.211,17.51 125.394,22.349L121.128,23.567C120.125,20.055 118.583,18.262 115.071,18.262C110.59,18.262 107.974,21.74 107.974,27.761C107.974,34.069 110.662,37.546 115.143,37.546C118.583,37.546 120.519,35.826 121.522,31.847L125.788,32.815C124.498,38.084 121.236,41.632 115.107,41.632C108.296,41.632 103.458,36.937 103.458,27.796Z M132.234,14.607L136.714,14.607L136.714,25.18L148.758,25.18L148.758,14.607L153.239,14.607L153.239,41.13L148.758,41.13L148.758,29.338L136.714,29.338L136.714,41.13L132.234,41.13L132.234,14.607Z M1.29,52.792L5.771,52.792L5.771,75.229L17.993,75.229L17.993,79.315L1.29,79.315L1.29,52.792Z M23.795,52.792L40.928,52.792L40.928,56.949L28.275,56.949L28.275,63.544L37.559,63.544L37.559,67.523L28.275,67.523L28.275,75.229L41.645,75.229L41.645,79.315L23.795,79.315L23.795,52.792Z M60.852,69.064L57.231,58.311L57.16,58.311L53.468,69.064L60.852,69.064ZM55.117,52.684L59.525,52.684L68.916,79.315L64.328,79.315L62.178,73.006L52.106,73.006L49.919,79.315L45.726,79.315L55.117,52.684Z M82.567,75.3C88.625,75.3 91.456,72.648 91.456,65.946C91.456,59.566 88.589,56.949 82.496,56.949L79.09,56.949L79.09,75.3L82.567,75.3ZM74.61,52.792L82.173,52.792C90.488,52.792 95.937,56.663 95.937,65.946C95.937,75.408 90.381,79.315 82.173,79.315L74.61,79.315L74.61,52.792Z M102.49,52.792L119.623,52.792L119.623,56.949L106.971,56.949L106.971,63.544L116.254,63.544L116.254,67.523L106.971,67.523L106.971,75.229L120.34,75.229L120.34,79.315L102.49,79.315L102.49,52.792Z M135.855,64.942C139.583,64.942 141.59,64.01 141.59,60.856C141.59,57.809 139.619,56.877 135.819,56.877L130.945,56.877L130.945,64.942L135.855,64.942ZM126.536,52.792L136.034,52.792C142.343,52.792 145.999,55.336 145.999,60.749C145.999,64.978 143.813,67.379 140.121,68.275L146.357,79.315L141.555,79.315L135.604,68.849L130.945,68.849L130.945,79.315L126.536,79.315L126.536,52.792Z M151.334,73.079L154.883,71.214C156.459,74.333 158.897,75.838 162.196,75.838C165.42,75.838 167.608,74.798 167.608,72.397C167.608,70.103 165.959,69.028 161.586,67.738C156.459,66.232 152.338,64.835 152.338,59.781C152.338,55.264 156.03,52.29 161.407,52.29C166.639,52.29 169.721,54.87 171.334,57.989L168.073,60.247C166.497,57.594 164.239,56.376 161.372,56.376C158.432,56.376 156.747,57.451 156.747,59.386C156.747,61.86 158.647,62.684 162.983,63.974C168.002,65.444 172.016,67.092 172.016,72.075C172.016,76.412 168.325,79.817 162.016,79.817C156.747,79.817 153.02,77.092 151.334,73.079Z M178.678,52.792L183.159,52.792L183.159,63.365L195.202,63.365L195.202,52.792L199.682,52.792L199.682,79.315L195.202,79.315L195.202,67.523L183.159,67.523L183.159,79.315L178.678,79.315L178.678,52.792Z M207.778,52.792h4.515v26.523h-4.515Z M229.747,65.336C233.688,65.336 235.481,64.118 235.481,61.071C235.481,58.131 233.688,56.877 229.709,56.877L224.834,56.877L224.834,65.336L229.747,65.336ZM220.391,52.792L229.674,52.792C235.409,52.792 239.889,54.798 239.889,60.927C239.889,67.343 234.979,69.243 229.53,69.243L224.834,69.243L224.834,79.315L220.391,79.315L220.391,52.792Z M0,104.129C0,95.634 4.624,90.473 11.685,90.473C16.703,90.473 20.395,92.803 21.972,98.825L17.814,99.935C16.631,95.957 14.803,94.63 11.649,94.63C8.495,94.63 4.516,96.566 4.516,104.022C4.516,111.441 8.064,113.985 11.828,113.985C15.34,113.985 17.742,111.906 18.029,108L12.688,108L12.688,104.38L22.33,104.38L22.33,117.498L18.638,117.498L18.638,113.663L18.566,113.663C17.742,115.563 15.412,118 11.326,118C3.728,118 0,112.23 0,104.129Z M39.099,103.125C42.827,103.125 44.834,102.193 44.834,99.04C44.834,95.993 42.862,95.061 39.063,95.061L34.189,95.061L34.189,103.125L39.099,103.125ZM29.78,90.975L39.278,90.975C45.586,90.975 49.243,93.52 49.243,98.932C49.243,103.161 47.056,105.563 43.364,106.458L49.601,117.498L44.798,117.498L38.848,107.032L34.189,107.032L34.189,117.498L29.78,117.498L29.78,90.975Z M73.537,104.236C73.537,98.001 70.562,94.595 66.118,94.595C61.601,94.595 58.627,98.001 58.627,104.236C58.627,110.473 61.601,113.949 66.118,113.949C70.562,113.949 73.537,110.473 73.537,104.236ZM54.11,104.236C54.11,95.312 59.379,90.473 66.118,90.473C72.82,90.473 78.053,95.312 78.053,104.236C78.053,113.161 72.82,118 66.118,118C59.379,118 54.11,113.161 54.11,104.236Z M84.038,107.82L84.038,90.975L88.518,90.975L88.518,107.426C88.518,111.477 90.274,113.878 94.36,113.878C98.411,113.878 100.167,111.548 100.167,107.462L100.167,90.975L104.576,90.975L104.576,107.784C104.576,113.807 101.171,117.928 94.325,117.928C87.013,117.928 84.038,113.842 84.038,107.82Z M121.381,103.52C125.324,103.52 127.116,102.301 127.116,99.254C127.116,96.315 125.324,95.061 121.345,95.061L116.47,95.061L116.47,103.52L121.381,103.52ZM112.026,90.975L121.309,90.975C127.044,90.975 131.524,92.982 131.524,99.111C131.524,105.526 126.614,107.426 121.166,107.426L116.47,107.426L116.47,117.498L112.026,117.498L112.026,90.975Z" stroke="#fff" stroke-width="1.2" />
+                  </g>
+                </g>
+
+                <!-- ===== Spur: Dankeskarte am Monitor ===== -->
+                <g id="spur-karte">
+                  <g transform="rotate(6 1296 486)">
+                    <rect x="1264" y="465" width="76" height="48" rx="2" fill="#000" opacity=".18" />
+                    <rect x="1262" y="462" width="76" height="48" rx="2" fill="#FBF7EE" stroke="#E3DACB" stroke-width="1.2" />
+                    <path d="M1278 492c-9.5-6.4-12.6-11.6-9.4-15.8 3-3.4 7.4-2.4 9.4 1.8 2-4.2 6.4-5.2 9.4-1.8 3.2 4.2.1 9.4-9.4 15.8z" fill="#b50034" />
+                    <text x="1292" y="484" font-size="12.5" font-style="italic" fill="#5E6663" textLength="40" lengthAdjust="spacingAndGlyphs">Thanks!</text>
+                    <path d="M1292 493h26M1292 500h16" stroke="#C9C2B5" stroke-width="2" stroke-linecap="round" />
+                    <rect x="1289" y="455" width="22" height="11" fill="#D9CFBD" opacity=".92" />
+                  </g>
+                </g>
+
+                <!-- ===== Buerostuhl mit vergessenem Schal ===== -->
+                <g id="stuhl">
+                  <ellipse cx="1492" cy="794" rx="82" ry="9" fill="#000" opacity=".08" />
+                  <path d="M1492 716v48M1492 762l-58 22M1492 762l58 22" stroke="#39414A" stroke-width="7" stroke-linecap="round" fill="none" />
+                  <circle cx="1434" cy="788" r="8" fill="#2B3035" /><circle cx="1550" cy="788" r="8" fill="#2B3035" /><circle cx="1492" cy="792" r="8" fill="#2B3035" />
+                  <rect x="1486" y="650" width="12" height="72" fill="#5E6663" />
+                  <path d="M1426 612v-34h14M1558 612v-34h-14" stroke="#39414A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="1424" y="622" width="136" height="32" rx="13" fill="#3F4A53" />
+                  <rect x="1486" y="592" width="12" height="36" fill="#39414A" />
+                  <rect x="1432" y="452" width="120" height="150" rx="24" fill="#4A5761" />
+                  <path d="M1432 474c0-13 9-22 22-22h76c13 0 22 9 22 22v3c-36-8-84-8-120 0z" fill="#b50034" />
+                  <path d="M1522 470h28v100l-7-7-7 7-7-7-7 7z" fill="#9c002d" />
+                  <path d="M1522 498h28M1522 522h28M1522 546h28" stroke="#b50034" stroke-width="2" />
+                </g>
+              </g>
+            </svg>
+            <!-- Die drei Spuren, von links nach rechts. Position und Groesse in
+                 Prozent der Szene (Mittelpunkt x/y, Breite, Hoehe). data-view ist
+                 der Ausschnitt der Zeichnung (x y Breite Hoehe), den die Karte zeigt. -->
+            <button type="button" class="spot" data-spur="kalender" data-view="262 232 160 178" style="--x:21.375;--y:35.556;--w:7.5;--h:18.222"
+                    data-name="Wall calendar 2027 with a marked day"
+                    aria-label="Hidden clue: Wall calendar 2027 with a marked day"></button>
+            <button type="button" class="spot" data-spur="karte" data-view="1196 416 200 146" style="--x:81;--y:54;--w:6.5;--h:10.667"
+                    data-name="Thank-you card on the monitor"
+                    aria-label="Hidden clue: Thank-you card on the monitor"></button>
+            <button type="button" class="spot" data-spur="whiteboard" data-view="1240 113 360 247" data-align="xMaxYMid" style="--x:89.1875;--y:26.222;--w:17.875;--h:24"
+                    data-name="Whiteboard full of ticked-off items"
+                    aria-label="Hidden clue: Whiteboard full of ticked-off items"></button>
+          </div>
+        </div>
+        <span class="nudge nudge--left" id="nudge-left" aria-hidden="true"></span>
+        <span class="nudge nudge--right" id="nudge-right" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- Erscheint nach dem dritten Fund dauerhaft unter dem Bild -->
+    <section class="outro" id="outro" hidden>
+      <h2 class="triade"><span>Three clues.</span> <span>Three good questions.</span> <span>Three good answers.</span></h2>
+      <p>Thank you for your trust and our work together in 2026&nbsp;<svg class="herz" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.6 12.1a5 5 0 0 1 7.07-7.07L12 6.36l1.33-1.33a5 5 0 0 1 7.07 7.07z"/></svg></p>
+      <p>From the bottom of our hearts, we wish you happy holidays and a 2027 full of curiosity and personal discoveries.</p>
+      <p class="outro__sign">Your team at Munich&nbsp;Leadership&nbsp;Group</p>
+    </section>
+
+    <!-- Alle Fragen ohne Suchen. Die Karten lesen ihren Text aus dieser Liste,
+         jede Frage steht also nur an einer Stelle. -->
+    <details class="alle" id="alle">
+      <summary id="alle-summary">Show all three questions without searching</summary>
+      <ol>
+        <li>
+          <span class="alle__wo">The whiteboard full of ticked-off items</span>
+          <span class="alle__q" id="q-whiteboard">What did you achieve in 2026 that you are proud of?</span>
+        </li>
+        <li>
+          <span class="alle__wo">The thank-you card on the monitor</span>
+          <span class="alle__q" id="q-karte">Who do you have to thank for something in 2026, and do they know it?</span>
+        </li>
+        <li>
+          <span class="alle__wo">The 2027 calendar with a marked day</span>
+          <span class="alle__q" id="q-kalender">What are you looking forward to most in the new year?</span>
+        </li>
+      </ol>
+    </details>
+  </main>
+
+  <footer class="foot">
+    <span>Munich Leadership Group</span>
+    <a href="disclaimer.html">Legal notice</a>
+    <a href="privacy-policy.html">Privacy</a>
+  </footer>
+
+  <!-- Karte mit einer Frage -->
+  <dialog class="card" id="card" aria-labelledby="card-q">
+    <div class="card__inner">
+      <div class="card__pic" aria-hidden="true">
+        <svg id="card-pic" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <use href="#buero" />
+          <!-- Zusaetze, die nur in der Karte zur jeweiligen Spur erscheinen.
+               Im grossen Bild bleiben dort die grauen Linien. -->
+          <g class="card-extra" data-spur="whiteboard" display="none">
+            <rect x="1338" y="277" width="150" height="10" fill="#FDFDFB" />
+            <text x="1341" y="286.6" font-size="12.5" font-weight="700" fill="#39414A">Sparring with MLG completed</text>
+          </g>
+          <g class="card-extra" data-spur="kalender" display="none">
+            <rect x="302" y="299" width="44" height="9" fill="#FCFBF8" />
+            <text x="304" y="309" font-size="11.5" font-weight="700" fill="#b50034">#anticipation</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card__body">
+        <span class="card__badge" aria-hidden="true"></span>
+        <p class="card__eyebrow" id="card-eyebrow">Clue 1 of 3</p>
+        <p class="card__q" id="card-q"></p>
+        <button type="button" class="card__btn" id="card-btn"><span class="card__lbl" id="card-btn-label">keep looking</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Schlusskarte -->
+  <dialog class="card card--final" id="final" aria-labelledby="final-q">
+    <div class="card__inner">
+      <div class="card__pic" aria-hidden="true">
+        <svg viewBox="420 100 400 300" preserveAspectRatio="xMidYMin slice" focusable="false"><use href="#buero" /></svg>
+      </div>
+      <div class="card__body">
+        <p class="card__q triade" id="final-q"><span>Three clues.</span> <span>Three good questions.</span> <span>Three good answers.</span></p>
+        <p class="card__text">Thank you for your trust and our work together in 2026&nbsp;<svg class="herz" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.6 12.1a5 5 0 0 1 7.07-7.07L12 6.36l1.33-1.33a5 5 0 0 1 7.07 7.07z"/></svg></p>
+        <p class="card__text">From the bottom of our hearts, we wish you happy holidays and a 2027 full of curiosity and personal discoveries.</p>
+        <p class="card__sign"><img class="card__mark" src="assets/mark.svg" alt="" width="90" height="87" /><span>Your team at Munich&nbsp;Leadership&nbsp;Group</span></p>
+        <div class="card__actions">
+          <button type="button" class="card__btn" id="final-btn"><span class="card__lbl">Back to the office</span></button>
+          <a class="card__btn card__btn--ghost" href="./"><span class="card__lbl">Our website</span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var stage = document.getElementById('stage');
+      var scroller = document.getElementById('stage-scroll');
+      var wrap = document.getElementById('scene-wrap');
+      var spots = [].slice.call(document.querySelectorAll('.spot'));
+      var dots = [].slice.call(document.querySelectorAll('.bar__dots i'));
+      var countText = document.getElementById('count-text');
+      var card = document.getElementById('card');
+      var cardQ = document.getElementById('card-q');
+      var cardPic = document.getElementById('card-pic');
+      var cardEyebrow = document.getElementById('card-eyebrow');
+      var cardBtn = document.getElementById('card-btn');
+      var cardBtnLabel = document.getElementById('card-btn-label');
+      var finalCard = document.getElementById('final');
+      var finalBtn = document.getElementById('final-btn');
+      var nudgeL = document.getElementById('nudge-left');
+      var nudgeR = document.getElementById('nudge-right');
+      var TOTAL = spots.length;
+      var HINT_AFTER = 20000;
+      var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      // Nichts wird gespeichert: der Stand lebt nur in diesen Variablen und
+      // ist nach dem Neuladen wieder leer.
+      var marked = {};      // Spur wurde angetippt (Markierung sichtbar)
+      var order = {};       // die wievielte Spur das war
+      var counted = 0;      // Karten, die schon wieder geschlossen wurden
+      var pending = null;   // Spur, deren Karte gerade zum ersten Mal offen ist
+      var busy = false;
+      var finalSoon = false;   // Schlusskarte ist unterwegs
+      var hintTimer = 0;
+
+
+      // Auf schmalen Bildschirmen ist die Szene breiter als das Display. Dann
+      // startet sie mittig am Fenster.
+      var centred = false;
+      function fit() {
+        var extra = scroller.scrollWidth - scroller.clientWidth;
+        var pannable = extra > 8;
+        stage.classList.toggle('is-pannable', pannable);
+        if (pannable && !centred) { scroller.scrollLeft = extra * 0.42; centred = true; }
+      }
+      fit();
+      window.addEventListener('resize', fit, { passive: true });
+
+      function show(d) { if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); } }
+      function hide(d) {
+        if (d.close) { d.close(); }
+        else { d.removeAttribute('open'); d.dispatchEvent(new Event('close')); }
+      }
+      function isOpen(d) { return d.hasAttribute('open'); }
+      // Die Karte oeffnet sich aus der angetippten Stelle heraus.
+      function showFrom(d, spot) {
+        show(d);
+        var box = d.getBoundingClientRect();
+        var from = spot.getBoundingClientRect();
+        var inner = d.querySelector('.card__inner');
+        inner.style.setProperty('--ox', (from.left + from.width / 2 - box.left) + 'px');
+        inner.style.setProperty('--oy', (from.top + from.height / 2 - box.top) + 'px');
+      }
+
+      function updateCount() {
+        countText.textContent = counted + ' of ' + TOTAL + ' found';
+        dots.forEach(function (dot, i) { dot.classList.toggle('is-on', i < counted); });
+      }
+
+      // ----- Spur antippen: hervorheben, dann die Karte mit der Frage -----
+      spots.forEach(function (spot) {
+        spot.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (busy || finalSoon || isOpen(card) || isOpen(finalCard)) return;
+          // Falls das Schliessen der vorigen Karte noch nicht verbucht ist.
+          if (pending) { cardClosed(); if (finalSoon) return; }
+          var id = spot.getAttribute('data-spur');
+          var first = !marked[id];
+          if (first) {
+            marked[id] = true;
+            order[id] = Object.keys(marked).length;
+            pending = spot;
+            spot.classList.remove('is-hint');
+            spot.classList.add('is-found');
+          }
+          cardQ.textContent = document.getElementById('q-' + id).textContent;
+          cardEyebrow.textContent = 'Clue ' + order[id] + ' of ' + TOTAL;
+          cardPic.setAttribute('viewBox', spot.getAttribute('data-view'));
+          [].forEach.call(cardPic.querySelectorAll('.card-extra'), function (g) {
+            g.setAttribute('display', g.getAttribute('data-spur') === id ? 'inline' : 'none');
+          });
+          cardPic.setAttribute('preserveAspectRatio', (spot.getAttribute('data-align') || 'xMidYMid') + ' meet');
+          cardBtnLabel.textContent = Object.keys(marked).length >= TOTAL ? 'continue' : 'keep looking';
+          clearTimeout(hintTimer);
+          busy = true;
+          setTimeout(function () { busy = false; showFrom(card, spot); }, first && !reduce ? 420 : 0);
+        });
+      });
+
+      // Nach dem Schliessen bleibt die Spur markiert, und der Zaehler steigt.
+      // Verbucht wird sofort beim Schliessen. Das close-Ereignis des Browsers
+      // (es kommt auch bei der Escape-Taste) ruft dieselbe Funktion noch
+      // einmal auf; der zweite Aufruf findet dann nichts mehr zu tun.
+      function cardClosed() {
+        var spot = pending;
+        pending = null;
+        if (spot) {
+          spot.setAttribute('aria-label', 'Found: ' + spot.getAttribute('data-name') + '. Read the question again');
+          counted += 1;
+          updateCount();
+          if (counted === TOTAL) {
+            finalSoon = true;
+            setTimeout(function () { finalSoon = false; show(finalCard); }, reduce ? 0 : 380);
+            return;
+          }
+        }
+        armHint();
+      }
+      // Nach der Schlusskarte bleibt der Gruss unter dem Bild stehen.
+      function finalClosed() {
+        document.getElementById('outro').hidden = false;
+        document.getElementById('alle-summary').textContent = 'The three questions to remember';
+        document.getElementById('alle').open = true;
+      }
+      function closeCard() { hide(card); cardClosed(); }
+      function closeFinal() { hide(finalCard); finalClosed(); }
+      card.addEventListener('close', cardClosed);
+      finalCard.addEventListener('close', finalClosed);
+      cardBtn.addEventListener('click', closeCard);
+      finalBtn.addEventListener('click', closeFinal);
+      // Ein Tipp neben die Karte schliesst sie ebenfalls.
+      card.addEventListener('click', function (e) { if (e.target === card) closeCard(); });
+      finalCard.addEventListener('click', function (e) { if (e.target === finalCard) closeFinal(); });
+
+      // ----- Hinweis: 20 Sekunden ohne Fund -----
+      function armHint() {
+        clearTimeout(hintTimer);
+        if (counted < TOTAL) hintTimer = setTimeout(hint, HINT_AFTER);
+      }
+      function flash(el, cls) {
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+        setTimeout(function () { el.classList.remove(cls); }, 2500);
+      }
+      function hint() {
+        if (document.hidden || isOpen(card) || isOpen(finalCard)) { armHint(); return; }
+        var view = scroller.getBoundingClientRect();
+        var best = null, bestDist = Infinity, dir = 0;
+        spots.forEach(function (spot) {
+          if (marked[spot.getAttribute('data-spur')]) return;
+          var r = spot.getBoundingClientRect();
+          var cx = r.left + r.width / 2;
+          var d = cx < view.left ? view.left - cx : cx > view.right ? cx - view.right : 0;
+          if (d < bestDist) { bestDist = d; best = spot; dir = cx < view.left ? -1 : cx > view.right ? 1 : 0; }
+        });
+        if (!best) return;
+        // Im Bild: die Spur pulsiert kurz. Ausserhalb: ein Pfeil zeigt die Richtung.
+        if (dir === 0) { flash(best, 'is-hint'); }
+        else { flash(dir < 0 ? nudgeL : nudgeR, 'is-on'); }
+        armHint();
+      }
+      armHint();
+
+      // ----- Tipp ins Leere: kleines Echo, damit klar ist, dass er ankam -----
+      wrap.addEventListener('click', function (e) {
+        if (reduce) return;
+        var r = wrap.getBoundingClientRect();
+        var s = document.createElement('span');
+        s.className = 'ripple';
+        s.style.left = (e.clientX - r.left) + 'px';
+        s.style.top = (e.clientY - r.top) + 'px';
+        wrap.appendChild(s);
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 520);
+      });
+
+      // ----- Schnee, Lichter und Schlitten sparsam bewegen -----
+      // Die Animationen stehen still (.is-ticked) und werden hier von Hand
+      // weitergedreht, statt den Browser in jedem Frame neu zeichnen zu lassen:
+      // der Schnee im Fenster 12-mal pro Sekunde, die Lichterkette oben 4-mal,
+      // das Glimmen in der Zeichnung 2-mal. Der Schlitten bekommt 24 Schritte
+      // pro Sekunde, aber nur solange er im Fenster zu sehen ist. Ist eine
+      // Karte offen oder der Tab im Hintergrund, ruht alles.
+      (function () {
+        if (reduce || !document.getAnimations) return;
+        var root = document.documentElement;
+        var TICK = 42;
+        // Wie im CSS: Start nach 1,5 s, alle 12 s ein Flug von 9 s.
+        var SANTA_DELAY = 1500, SANTA_PERIOD = 12000, SANTA_FLIGHT = 9000;
+        var clock = 0, last = 0, n = 0;
+        function santaInView() {
+          var t = clock - SANTA_DELAY;
+          return t >= 0 && t % SANTA_PERIOD <= SANTA_FLIGHT + 2 * TICK;
+        }
+        var groups = [
+          { name: /^santa-/, every: 1, list: [], when: santaInView },
+          { name: /^snowfall/, every: 2, list: [] },
+          { name: /^twinkle$/, every: 6, list: [] },
+          { name: /^glimmer$/, every: 12, list: [] }
+        ];
+        function collect() {
+          var found = 0;
+          groups.forEach(function (g) { g.list = []; });
+          document.getAnimations().forEach(function (a) {
+            var name = a.animationName || '';
+            for (var i = 0; i < groups.length; i++) {
+              if (groups[i].name.test(name)) { groups[i].list.push(a); found++; break; }
+            }
+          });
+          return found;
+        }
+        function seek(list) {
+          var moved = 0;
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].playState !== 'idle') { list[i].currentTime = clock; moved++; }
+          }
+          return moved;
+        }
+        root.classList.add('is-ticked');
+        if (!collect()) { root.classList.remove('is-ticked'); return; }
+        function tick() {
+          var now = performance.now();
+          var gap = now - last;
+          last = now;
+          if (document.hidden || isOpen(card) || isOpen(finalCard)) return;
+          clock += Math.min(gap, 250);
+          n++;
+          var moved = 0;
+          for (var i = 0; i < groups.length; i++) {
+            var g = groups[i];
+            if (n % g.every === 0 && (!g.when || g.when())) moved += seek(g.list);
+          }
+          // Wurden die Animationen neu angelegt (z. B. nach einem Wechsel der
+          // Bewegungs-Einstellung), holen wir sie alle zwei Sekunden neu.
+          if (!moved && n % 48 === 0) collect();
+        }
+        last = performance.now();
+        setInterval(tick, TICK);
+      })();
+    })();
+  </script>
+</body>
+</html>
