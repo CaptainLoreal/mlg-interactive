@@ -513,6 +513,9 @@
     .scene .santa { animation: santa-flug 12s linear 1.5s infinite both; }
     .scene .santa__bob { animation: santa-wippen 1.5s ease-in-out 1.5s infinite alternate both; }
     @keyframes santa-flug { 0% { transform: translate(262px, 206px); } 75%, 100% { transform: translate(832px, 184px); } }
+    .scene .santa { cursor: pointer; }
+    .scene .santa__crash { transform-box: fill-box; transform-origin: 50% 50%; }
+    .santa-puff { transform-box: fill-box; transform-origin: 50% 50%; }
     @keyframes santa-wippen { from { transform: translateY(-2.5px); } to { transform: translateY(2.5px); } }
     html:has(dialog[open]) .scene .santa,
     html:has(dialog[open]) .scene .santa__bob { animation-play-state: paused; }
@@ -764,7 +767,7 @@
                     <!-- Weihnachtsmann: fliegt beim Aufrufen der Seite einmal durch den Himmel.
                          Ohne Animation steht er links neben dem Glas und ist nicht zu sehen
                          (so auch in den Karten und auf der Postkarte). -->
-                    <g class="santa" transform="translate(240 206)"><g class="santa__bob"><g transform="rotate(-7) scale(.88)"><path d="M30 6Q52 2 74 4T111 1T148 -2" stroke="#6E5236" stroke-width="1.1" fill="none" /><g><path d="M5 27H40Q50 27 50 17" stroke="#E0B354" stroke-width="2.4" stroke-linecap="round" fill="none" /><path d="M12 21v6M34 21v6" stroke="#E0B354" stroke-width="2.2" stroke-linecap="round" /><circle cx="9" cy="1" r="9" fill="#5E7F6A" /><path d="M5 -7q4 -4 8 0" stroke="#E0B354" stroke-width="2" stroke-linecap="round" fill="none" /><rect x="16" y="-4" width="15" height="17" rx="6" fill="#b50034" /><circle cx="24.5" cy="-8.5" r="5.2" fill="#F0C9A8" /><path d="M19.6 -8Q24.5 2 29.6 -8Q24.5 -5 19.6 -8Z" fill="#FDFEFE" /><path d="M19 -10.5Q21 -19 29.5 -12Z" fill="#b50034" /><path d="M20.5 -15.5L12.5 -17" stroke="#b50034" stroke-width="3.4" stroke-linecap="round" /><circle cx="11.5" cy="-17.2" r="2.6" fill="#FDFEFE" /><path d="M18.6 -10.6H30" stroke="#FDFEFE" stroke-width="2.6" stroke-linecap="round" /><path d="M0 4Q0 0 4 0H9V12H36Q40 12 41 8H47Q48 22 38 22H9Q0 22 0 13Z" fill="#b50034" /><path d="M4 16H38" stroke="#E0B354" stroke-width="1.6" stroke-linecap="round" /></g><g transform="translate(76 6)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(113 3)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(150 0)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#b50034" /></g></g></g></g>
+                    <g class="santa" transform="translate(240 206)"><g class="santa__bob"><g class="santa__crash"><g transform="rotate(-7) scale(.88)"><path d="M30 6Q52 2 74 4T111 1T148 -2" stroke="#6E5236" stroke-width="1.1" fill="none" /><g><path d="M5 27H40Q50 27 50 17" stroke="#E0B354" stroke-width="2.4" stroke-linecap="round" fill="none" /><path d="M12 21v6M34 21v6" stroke="#E0B354" stroke-width="2.2" stroke-linecap="round" /><circle cx="9" cy="1" r="9" fill="#5E7F6A" /><path d="M5 -7q4 -4 8 0" stroke="#E0B354" stroke-width="2" stroke-linecap="round" fill="none" /><rect x="16" y="-4" width="15" height="17" rx="6" fill="#b50034" /><circle cx="24.5" cy="-8.5" r="5.2" fill="#F0C9A8" /><path d="M19.6 -8Q24.5 2 29.6 -8Q24.5 -5 19.6 -8Z" fill="#FDFEFE" /><path d="M19 -10.5Q21 -19 29.5 -12Z" fill="#b50034" /><path d="M20.5 -15.5L12.5 -17" stroke="#b50034" stroke-width="3.4" stroke-linecap="round" /><circle cx="11.5" cy="-17.2" r="2.6" fill="#FDFEFE" /><path d="M18.6 -10.6H30" stroke="#FDFEFE" stroke-width="2.6" stroke-linecap="round" /><path d="M0 4Q0 0 4 0H9V12H36Q40 12 41 8H47Q48 22 38 22H9Q0 22 0 13Z" fill="#b50034" /><path d="M4 16H38" stroke="#E0B354" stroke-width="1.6" stroke-linecap="round" /></g><g transform="translate(76 6)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(113 3)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#6E5236" /></g><g transform="translate(150 0)"><path d="M-6 3l-8 7M-4 4l-5 8M6 3l9 5M4 4l6 8" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" fill="none" /><ellipse cx="0" cy="0" rx="11.5" ry="5.6" fill="#9C7650" /><path d="M-11 -2l-4 -3" stroke="#9C7650" stroke-width="2.6" stroke-linecap="round" /><path d="M8 -1L14.5 -10" stroke="#9C7650" stroke-width="5.4" stroke-linecap="round" /><ellipse cx="17.6" cy="-11.4" rx="5" ry="3.3" transform="rotate(14 17.6 -11.4)" fill="#9C7650" /><path d="M14 -14l-2.5 -7M12.9 -17.5l-3.6 -1.2M16.5 -14.5l1.5 -7M17.3 -18.5l3.4 -2" stroke="#6E5236" stroke-width="1.5" stroke-linecap="round" fill="none" /><circle cx="22.3" cy="-10.4" r="1.6" fill="#b50034" /></g></g></g></g></g>
                     <!-- Haus links -->
                     <rect x="420" y="334" width="152" height="180" fill="#A9BAC8" />
                     <path d="M408 340L496 286L584 340Z" fill="#FDFEFE" />
@@ -1361,12 +1364,14 @@
         // Wie im CSS: Start nach 1,5 s, alle 12 s ein Flug von 9 s.
         var SANTA_DELAY = 1500, SANTA_PERIOD = 12000, SANTA_FLIGHT = 9000;
         var clock = 0, last = 0, n = 0;
+        var santaShift = 0, crashing = false;   // Schlitten-Zeit = clock - santaShift
         function santaInView() {
-          var t = clock - SANTA_DELAY;
+          if (crashing) return false;
+          var t = clock - santaShift - SANTA_DELAY;
           return t >= 0 && t % SANTA_PERIOD <= SANTA_FLIGHT + 2 * TICK;
         }
         var groups = [
-          { name: /^santa-/, every: 1, list: [], when: santaInView },
+          { name: /^santa-/, every: 1, list: [], when: santaInView, own: true },
           { name: /^snowfall/, every: 2, list: [] },
           { name: /^twinkle$/, every: 6, list: [] },
           { name: /^glimmer$/, every: 12, list: [] }
@@ -1382,10 +1387,10 @@
           });
           return found;
         }
-        function seek(list) {
+        function seek(list, t) {
           var moved = 0;
           for (var i = 0; i < list.length; i++) {
-            if (list[i].playState !== 'idle') { list[i].currentTime = clock; moved++; }
+            if (list[i].playState !== 'idle') { list[i].currentTime = t; moved++; }
           }
           return moved;
         }
@@ -1401,7 +1406,7 @@
           var moved = 0;
           for (var i = 0; i < groups.length; i++) {
             var g = groups[i];
-            if (n % g.every === 0 && (!g.when || g.when())) moved += seek(g.list);
+            if (n % g.every === 0 && (!g.when || g.when())) moved += seek(g.list, g.own ? clock - santaShift : clock);
           }
           // Wurden die Animationen neu angelegt (z. B. nach einem Wechsel der
           // Bewegungs-Einstellung), holen wir sie alle zwei Sekunden neu.
@@ -1409,6 +1414,51 @@
         }
         last = performance.now();
         setInterval(tick, TICK);
+
+        // ----- Schlitten anklicken: er stuerzt ab und landet im Schnee -----
+        // Einmal pro Flug. Danach ist der Himmel kurz leer, dann kommt der
+        // naechste Schlitten wie gewohnt von links.
+        var santa = document.querySelector('.scene .santa');
+        var crashG = santa && santa.querySelector('.santa__crash');
+        if (!santa || !crashG || !crashG.animate) return;
+        var NS = 'http://www.w3.org/2000/svg';
+        santa.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (crashing || !santaInView()) return;
+          crashing = true;
+          var m = new DOMMatrix(getComputedStyle(santa).transform);
+          var fall = Math.max(160, 452 - m.f);
+          var drop = crashG.animate([
+            { transform: 'none', opacity: 1 },
+            { transform: 'translate(18px, 14px) rotate(28deg)', opacity: 1, offset: 0.18 },
+            { transform: 'translate(70px, ' + (fall * 0.55) + 'px) rotate(200deg)', opacity: 1, offset: 0.6 },
+            { transform: 'translate(96px, ' + fall + 'px) rotate(330deg) scale(.85)', opacity: 1, offset: 0.97 },
+            { transform: 'translate(96px, ' + fall + 'px) rotate(330deg) scale(.85)', opacity: 0 }
+          ], { duration: 1500, easing: 'cubic-bezier(.45, 0, .9, .6)', fill: 'forwards' });
+          drop.onfinish = function () {
+            // Schneewolke an der Aufschlagstelle
+            var x = m.e + 165, y = m.f + fall + 8;
+            var puff = document.createElementNS(NS, 'g');
+            puff.setAttribute('class', 'santa-puff');
+            puff.setAttribute('stroke', '#93A8B8');
+            puff.setAttribute('stroke-width', '2.5');
+            puff.innerHTML = '<circle cx="' + x + '" cy="' + y + '" r="24" fill="#fff" />' +
+              '<circle cx="' + (x - 26) + '" cy="' + (y + 7) + '" r="16" fill="#fff" />' +
+              '<circle cx="' + (x + 27) + '" cy="' + (y + 6) + '" r="17" fill="#fff" />';
+            santa.parentNode.insertBefore(puff, santa.nextSibling);
+            puff.animate([{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(1.4)', opacity: 0 }],
+              { duration: 900, easing: 'ease-out', fill: 'forwards' }).onfinish = function () {
+              puff.parentNode && puff.parentNode.removeChild(puff);
+            };
+            setTimeout(function () {
+              // Neuer Flug: Schlitten-Zeit auf den Anfang, er steht wieder links neben dem Glas.
+              santaShift = clock;
+              crashing = false;
+              seek(groups[0].list, 0);
+              drop.cancel();
+            }, 1200);
+          };
+        });
       })();
     })();
   </script>
