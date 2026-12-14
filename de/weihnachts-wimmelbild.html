@@ -308,6 +308,26 @@
       cursor: pointer;
     }
     .card__btn:hover { background: var(--red-deep); }
+    /* Die Beschriftung sitzt optisch genau in der Mitte des Knopfs. Ihr Kasten
+       reicht nur von der Versalhoehe bis zur Grundlinie (text-box), so haengt
+       die Lage nicht mehr an den Zeilenmassen der Schrift. Der kleine Abstand
+       unten gleicht aus, dass Kleinbuchstaben ihr Gewicht tiefer tragen:
+       gemessen liegt der Schwerpunkt der Beschriftungen 0,29em ueber der
+       Grundlinie, die halbe Versalhoehe waere 0,36em. */
+    .card__lbl { display: block; line-height: 1.2; padding-bottom: .09em; }
+    @supports (text-box: trim-both cap alphabetic) {
+      .card__lbl { text-box: trim-both cap alphabetic; padding-bottom: .14em; }
+    }
+    /* Zwei Knoepfe nebeneinander; wird es zu eng, rutscht der zweite darunter. */
+    .card__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card__actions .card__btn { flex: 1 1 auto; padding: 0 18px; white-space: nowrap; text-decoration: none; }
+    .card__btn--ghost { background: transparent; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
+    .card__btn--ghost:hover { background: rgba(181, 0, 52, .08); }
+    /* Auf schmalen Handys etwas kompakter, damit beide nebeneinander passen. */
+    @media (max-width: 400px) {
+      .card__actions { gap: 8px; }
+      .card__actions .card__btn { padding: 0 10px; font-size: 15px; }
+    }
     .card__btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .card--final .card__q { margin-bottom: 12px; }
     .card__text { margin: 0 0 16px; font-size: 18px; line-height: 1.45; }
@@ -905,7 +925,7 @@
         <span class="card__badge" aria-hidden="true"></span>
         <p class="card__eyebrow" id="card-eyebrow">Spur 1 von 3</p>
         <p class="card__q" id="card-q"></p>
-        <button type="button" class="card__btn" id="card-btn">weiter suchen</button>
+        <button type="button" class="card__btn" id="card-btn"><span class="card__lbl" id="card-btn-label">weiter suchen</span></button>
       </div>
     </div>
   </dialog>
@@ -920,7 +940,10 @@
         <p class="card__q" id="final-q">Drei Spuren, ein gutes Jahr.</p>
         <p class="card__text" data-sie="Danke für die Zusammenarbeit 2026. Wir wünschen Ihnen ruhige Tage und ein neugieriges neues Jahr.">Danke für die Zusammenarbeit 2026. Wir wünschen dir ruhige Tage und ein neugieriges neues Jahr.</p>
         <p class="card__sign"><img class="card__mark" src="../assets/mark.svg" alt="" width="90" height="87" /><span data-sie="Ihr MLG-Team">Dein MLG-Team</span></p>
-        <button type="button" class="card__btn" id="final-btn">Zurück ins Büro</button>
+        <div class="card__actions">
+          <button type="button" class="card__btn" id="final-btn"><span class="card__lbl">Zurück ins Büro</span></button>
+          <a class="card__btn card__btn--ghost" href="./"><span class="card__lbl">Zur Homepage</span></a>
+        </div>
       </div>
     </div>
   </dialog>
@@ -938,6 +961,7 @@
       var cardPic = document.getElementById('card-pic');
       var cardEyebrow = document.getElementById('card-eyebrow');
       var cardBtn = document.getElementById('card-btn');
+      var cardBtnLabel = document.getElementById('card-btn-label');
       var finalCard = document.getElementById('final');
       var finalBtn = document.getElementById('final-btn');
       var nudgeL = document.getElementById('nudge-left');
@@ -1016,7 +1040,7 @@
           cardEyebrow.textContent = 'Spur ' + order[id] + ' von ' + TOTAL;
           cardPic.setAttribute('viewBox', spot.getAttribute('data-view'));
           cardPic.setAttribute('preserveAspectRatio', (spot.getAttribute('data-align') || 'xMidYMid') + ' meet');
-          cardBtn.textContent = Object.keys(marked).length >= TOTAL ? 'weiter' : 'weiter suchen';
+          cardBtnLabel.textContent = Object.keys(marked).length >= TOTAL ? 'weiter' : 'weiter suchen';
           clearTimeout(hintTimer);
           busy = true;
           setTimeout(function () { busy = false; showFrom(card, spot); }, first && !reduce ? 420 : 0);
