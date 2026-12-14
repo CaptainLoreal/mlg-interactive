@@ -11,7 +11,7 @@
        Anrede: Standard ist Du. Mit ?anrede=sie am Ende der Adresse erscheint
        alles in der Sie-Form (die Texte stehen in den data-sie-Attributen). -->
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#F4F0EA" />
+  <meta name="theme-color" content="#173A31" />
   <title>Drei Spuren eines guten Jahres — Munich Leadership Group</title>
   <meta name="description" content="Ein leeres Büro zwischen den Jahren und drei Spuren eines guten Jahres. Ein kleiner Gruß der Munich Leadership Group." />
   <meta property="og:title" content="Drei Spuren eines guten Jahres" />
@@ -31,25 +31,90 @@
       --ink: #1F2327;
       --ink-soft: #5E6663;
       --line: #DDD6CA;
+      --pine: #173A31;
+      --pine-deep: #0F2A23;
+      --gold: #F2CE7A;
+      --snow: #F6F2EA;
+      --snow-soft: #BFCEC6;
       --gutter: 20px;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--pine-deep) linear-gradient(180deg, #205045 0, var(--pine) 360px, var(--pine-deep) 100%);
+      color: var(--snow);
       font-family: "Helvetica", Arial, "Arial Nova", sans-serif;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
     [hidden] { display: none !important; }
+    .top, main, .foot { position: relative; z-index: 1; }
+
+    /* ---------- Weihnachtliche Rahmung ----------
+       Tannengruene Winternacht um das Bild herum: es schneit leise, und oben
+       haengt eine Lichterkette. Alles gezeichnet, nichts geladen. */
+    .flurry { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .flurry i { position: absolute; left: 0; right: 0; bottom: 0; will-change: transform; }
+    .flurry i:first-child {
+      top: -420px;
+      opacity: .8;
+      background-image:
+        radial-gradient(circle at 34px 52px, #fff 0 2.2px, transparent 2.8000000000000003px),
+        radial-gradient(circle at 148px 18px, #fff 0 1.7px, transparent 2.3px),
+        radial-gradient(circle at 262px 96px, #fff 0 2.5px, transparent 3.1px),
+        radial-gradient(circle at 372px 44px, #fff 0 1.8px, transparent 2.4px),
+        radial-gradient(circle at 96px 188px, #fff 0 1.9px, transparent 2.5px),
+        radial-gradient(circle at 214px 236px, #fff 0 2.3px, transparent 2.9px),
+        radial-gradient(circle at 330px 204px, #fff 0 1.6px, transparent 2.2px),
+        radial-gradient(circle at 58px 330px, #fff 0 2.4px, transparent 3.0px),
+        radial-gradient(circle at 176px 372px, #fff 0 1.7px, transparent 2.3px),
+        radial-gradient(circle at 298px 338px, #fff 0 2.1px, transparent 2.7px),
+        radial-gradient(circle at 396px 296px, #fff 0 1.5px, transparent 2.1px);
+      background-size: 420px 420px;
+      animation: flurry-a 42s linear infinite;
+    }
+    .flurry i:last-child {
+      top: -300px;
+      opacity: .5;
+      background-image:
+        radial-gradient(circle at 22px 30px, #fff 0 1.2px, transparent 1.7999999999999998px),
+        radial-gradient(circle at 118px 74px, #fff 0 1.4px, transparent 2.0px),
+        radial-gradient(circle at 236px 22px, #fff 0 1.1px, transparent 1.7000000000000002px),
+        radial-gradient(circle at 64px 158px, #fff 0 1.5px, transparent 2.1px),
+        radial-gradient(circle at 182px 196px, #fff 0 1.2px, transparent 1.7999999999999998px),
+        radial-gradient(circle at 272px 138px, #fff 0 1.3px, transparent 1.9px),
+        radial-gradient(circle at 140px 268px, #fff 0 1.1px, transparent 1.7000000000000002px),
+        radial-gradient(circle at 30px 252px, #fff 0 1.3px, transparent 1.9px);
+      background-size: 300px 300px;
+      animation: flurry-b 27s linear infinite;
+    }
+    @keyframes flurry-a { to { transform: translate3d(0, 420px, 0); } }
+    @keyframes flurry-b { to { transform: translate3d(0, 300px, 0); } }
+
+    .lights {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      z-index: 1;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 56'%3E%3Cpath d='M0 5Q90 47 180 5' fill='none' stroke='%230B211B' stroke-width='1.6'/%3E%3Crect x='23.2' y='14.1' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='25.2' cy='24.1' rx='4.2' ry='6' fill='%23FFD98A'/%3E%3Crect x='66.4' y='23.8' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='68.4' cy='33.8' rx='4.2' ry='6' fill='%23F2557A'/%3E%3Crect x='109.6' y='23.8' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='111.6' cy='33.8' rx='4.2' ry='6' fill='%23FFF4DA'/%3E%3Crect x='152.8' y='14.1' width='4' height='5' fill='%230B211B'/%3E%3Cellipse cx='154.8' cy='24.1' rx='4.2' ry='6' fill='%23FFD98A'/%3E%3C/svg%3E") repeat-x center top / 180px 56px;
+    }
+    .lights::before, .lights::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 56'%3E%3Cdefs%3E%3CradialGradient id='g0'%3E%3Cstop offset='0' stop-color='%23FFE2A0' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FFE2A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g2'%3E%3Cstop offset='0' stop-color='%23FFE2A0' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FFE2A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='25.2' cy='24.1' r='17' fill='url(%23g0)'/%3E%3Ccircle cx='111.6' cy='33.8' r='17' fill='url(%23g2)'/%3E%3C/svg%3E") repeat-x center top / 180px 56px;
+      animation: twinkle 3.4s ease-in-out infinite alternate;
+    }
+    .lights::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 56'%3E%3Cdefs%3E%3CradialGradient id='g1'%3E%3Cstop offset='0' stop-color='%23FF8FA8' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FF8FA8' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g3'%3E%3Cstop offset='0' stop-color='%23FFE2A0' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23FFE2A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='68.4' cy='33.8' r='17' fill='url(%23g1)'/%3E%3Ccircle cx='154.8' cy='24.1' r='17' fill='url(%23g3)'/%3E%3C/svg%3E"); animation-direction: alternate-reverse; }
+    @keyframes twinkle { from { opacity: .3; } to { opacity: 1; } }
 
     .top {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 16px var(--gutter) 0;
+      padding: 54px var(--gutter) 0;
     }
     .top img { display: block; height: 34px; width: auto; }
 
@@ -70,9 +135,9 @@
       margin: 0;
       max-width: 34em;
       font-size: clamp(17px, 2.2vw, 20px);
-      color: #3a4046;
+      color: #DDE6E0;
     }
-    .noscript { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 12px; color: var(--ink-soft); }
+    .noscript { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 12px; color: var(--snow-soft); }
 
     /* ---------- Zaehler ---------- */
     .stage { max-width: 1240px; margin: 0 auto; }
@@ -86,15 +151,30 @@
     }
     .bar p { margin: 0; }
     .bar__count { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; white-space: nowrap; }
-    .bar__dots { display: inline-flex; gap: 6px; }
+    /* Der Zaehler: drei Christbaumkugeln, die sich mit jedem Fund fuellen. */
+    .bar__dots { display: inline-flex; gap: 8px; padding-top: 6px; }
     .bar__dots i {
-      width: 13px; height: 13px;
+      position: relative;
+      width: 16px; height: 16px;
       border-radius: 50%;
-      border: 2px solid var(--red);
-      transition: background-color .35s ease;
+      border: 2px solid var(--gold);
+      background: rgba(242, 206, 122, .2);
+      transition: background-color .35s ease, box-shadow .35s ease;
     }
-    .bar__dots i.is-on { background: var(--red); }
-    .bar__pan { display: none; font-size: 13px; color: var(--ink-soft); text-align: right; }
+    .bar__dots i::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: -7px;
+      width: 6px; height: 5px;
+      margin-left: -3px;
+      border-radius: 2px 2px 0 0;
+      background: var(--gold);
+    }
+    .bar__dots i.is-on {
+      background: #D2143F radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .55) 0 1.6px, transparent 2.4px);
+      box-shadow: 0 0 12px 2px rgba(242, 206, 122, .55);
+    }
+    .bar__pan { display: none; font-size: 13px; color: var(--snow-soft); text-align: right; }
     .stage.is-pannable .bar__pan { display: block; }
 
     /* ---------- Szene ----------
@@ -231,7 +311,7 @@
       overflow: visible;
     }
     dialog.card::backdrop {
-      background: rgba(34, 29, 24, .6);
+      background: rgba(8, 24, 20, .68);
       -webkit-backdrop-filter: blur(3px);
       backdrop-filter: blur(3px);
     }
@@ -275,6 +355,15 @@
       border-radius: 50%;
       background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 22px no-repeat;
       box-shadow: 0 0 0 4px var(--card);
+    }
+    .card__badge::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: -10px;
+      width: 12px; height: 8px;
+      margin-left: -6px;
+      border-radius: 2.5px 2.5px 0 0;
+      background: #D9B25A;
     }
     .card__eyebrow {
       margin: 0 0 8px;
@@ -345,14 +434,14 @@
       display: inline-block;
       padding: 12px 0;
       font-size: 15px;
-      color: var(--ink-soft);
+      color: var(--snow-soft);
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
     }
-    .alle summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .alle summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
     .alle ol { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; max-width: 46em; }
-    .alle li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+    .alle li { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
     .alle__wo { display: block; margin-bottom: 4px; font-size: 13px; color: var(--ink-soft); }
     .alle__q { display: block; font-size: 19px; font-weight: 700; line-height: 1.25; }
 
@@ -361,7 +450,7 @@
       margin: 0 auto;
       padding: 28px var(--gutter) 36px;
       font-size: 13px;
-      color: var(--ink-soft);
+      color: var(--snow-soft);
       display: flex;
       flex-wrap: wrap;
       gap: 6px 18px;
@@ -370,12 +459,12 @@
 
     @media (min-width: 720px) {
       :root { --gutter: 32px; }
-      .top { padding-top: 26px; }
+      .top { padding-top: 62px; }
       .top img { height: 40px; }
       .intro { padding-top: 32px; padding-bottom: 18px; }
       .stage { padding: 0 var(--gutter); }
       .bar { padding: 0 0 12px; }
-      .stage__scroll { border-radius: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 40px -24px rgba(31,35,39,.35); }
+      .stage__scroll { border-radius: 14px; box-shadow: 0 0 0 1px rgba(242, 206, 122, .5), 0 34px 70px -34px rgba(0, 0, 0, .8); }
     }
 
     /* Leises Leben in der Szene: Schnee faellt, die Lichterkette glimmt. */
@@ -389,7 +478,7 @@
     @keyframes glimmer { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .snow, .bulb { animation: none; }
+      .snow, .bulb, .flurry i, .lights::before, .lights::after { animation: none; }
       .snow--b { display: none; }
       .spot.is-found, dialog.card[open] .card__inner, dialog.card--final[open] .card__inner { animation: none; }
       .spot.is-hint::before { animation: none; opacity: 1; }
@@ -399,9 +488,12 @@
 </head>
 <body>
 
+  <div class="flurry" aria-hidden="true"><i></i><i></i></div>
+  <div class="lights" aria-hidden="true"></div>
+
   <header class="top">
     <a href="./" aria-label="Munich Leadership Group, zur Startseite">
-      <img src="../assets/logo-black-red-bold.svg" alt="Munich Leadership Group" width="300" height="119" />
+      <img src="../assets/logo-white-bold.svg" alt="Munich Leadership Group" width="300" height="119" />
     </a>
   </header>
 
@@ -426,7 +518,7 @@
           <div class="scene-wrap" id="scene-wrap">
             <svg class="scene" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-title scene-desc">
               <title id="scene-title">Ein leeres Büro zwischen den Jahren</title>
-              <desc id="scene-desc">Flächige Illustration eines menschenleeren Büros im Winterlicht. Links ein Regal mit einem kleinen Weihnachtsbaum, daneben ein Wandkalender. In der Mitte ein Fenster mit Lichterkette, Stern und Blick auf verschneite Dächer, auf der Fensterbank ein Schwibbogen und zwei Kaffeetassen. Rechts eine große Büropflanze, ein Schreibtisch mit Monitor, darüber Pinnwand, Uhr und ein Whiteboard, davor ein Bürostuhl mit rotem Schal.</desc>
+              <desc id="scene-desc">Flächige Illustration eines menschenleeren Büros im Winterlicht. Links ein Regal mit einem kleinen Weihnachtsbaum, daneben ein Wandkalender und eine Büropflanze. In der Mitte ein Fenster mit Lichterkette, Stern und Blick auf verschneite Dächer, auf der Fensterbank ein Schwibbogen und zwei Kaffeetassen. Daneben ein geschmückter Weihnachtsbaum mit Geschenken, darüber Papiersterne. Rechts ein Schreibtisch mit Monitor, darüber eine Tannengirlande, Pinnwand, Uhr und ein Whiteboard, davor ein Bürostuhl mit rotem Schal.</desc>
 
               <defs>
                 <linearGradient id="g-wall" x1="0" x2="1" y1="0" y2="0">
@@ -706,8 +798,8 @@
                   <circle cx="770" cy="586" r="9" fill="#C9C2B5" />
                 </g>
 
-                <!-- ===== Bueropflanze mit neuem Trieb (nur Kulisse) ===== -->
-                <g id="pflanze">
+                <!-- ===== Bueropflanze mit neuem Trieb (nur Kulisse, klein in der Ecke unter dem Kalender) ===== -->
+                <g id="pflanze" transform="translate(346 742) scale(.6) translate(-886 -742)">
                   <ellipse cx="886" cy="743" rx="54" ry="7" fill="#000" opacity=".08" />
                   <path d="M886 644C884 560 890 470 886 350" stroke="#6E5C40" stroke-width="5" fill="none" stroke-linecap="round" />
                   <use href="#leaf" fill="#2F5D46" transform="translate(886 618) rotate(-8) scale(1.15)" />
@@ -728,10 +820,52 @@
                   <rect x="842" y="640" width="88" height="14" rx="4" fill="#DDD3C2" />
                 </g>
 
+                <!-- ===== Weihnachtsbaum mit Geschenken ===== -->
+                <g id="tannenbaum">
+                  <ellipse cx="884" cy="743" rx="92" ry="8" fill="#000" opacity=".08" />
+                  <rect x="878" y="664" width="12" height="36" fill="#6E5C40" />
+                  <path d="M852 700h64l-6 42h-52z" fill="#B58D63" /><path d="M898 700h18l-6 42h-14z" fill="#000" opacity=".08" />
+                  <path d="M853 712h62M855 724h58M857 735h54" stroke="#9A7548" stroke-width="2" fill="none" />
+                  <rect x="848" y="694" width="72" height="10" rx="3" fill="#A07B52" />
+                  <circle cx="884" cy="322" r="40" fill="url(#g-glow)" opacity=".8" />
+                  <path d="M884 520L972 676Q957.3 686 942.7 676Q928 686 913.3 676Q898.7 686 884 676Q869.3 686 854.7 676Q840 686 825.3 676Q810.7 686 796 676Z" fill="#2F5D46" /><path d="M884 520L972 676Q957.3 686 942.7 676Q928 686 913.3 676Q898.7 686 884 676Z" fill="#000" opacity=".09" /><path d="M884 450L956 606Q944 616 932 606Q920 616 908 606Q896 616 884 606Q872 616 860 606Q848 616 836 606Q824 616 812 606Z" fill="#356A4E" /><path d="M884 450L956 606Q944 616 932 606Q920 616 908 606Q896 616 884 606Z" fill="#000" opacity=".09" /><path d="M884 390L940 532Q926 542 912 532Q898 542 884 532Q870 542 856 532Q842 542 828 532Z" fill="#2F5D46" /><path d="M884 390L940 532Q926 542 912 532Q898 542 884 532Z" fill="#000" opacity=".09" /><path d="M884 338L924 462Q914 472 904 462Q894 472 884 462Q874 472 864 462Q854 472 844 462Z" fill="#356A4E" /><path d="M884 338L924 462Q914 472 904 462Q894 472 884 462Z" fill="#000" opacity=".09" />
+                  <path d="M806 640Q884 674 962 648M822 574Q884 602 944 578M836 504Q884 528 930 508M853 438Q884 454 915 440" fill="none" stroke="#1E3F31" stroke-width="1.6" stroke-linecap="round" />
+                  <g><g class="bulb"><circle cx="827.8" cy="651.3" r="13" fill="url(#g-glow)" /><ellipse cx="827.8" cy="651.3" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="865.3" cy="660.2" r="13" fill="url(#g-glow)" /><ellipse cx="865.3" cy="660.2" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="902.7" cy="662.1" r="13" fill="url(#g-glow)" /><ellipse cx="902.7" cy="662.1" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="940.2" cy="657.1" r="13" fill="url(#g-glow)" /><ellipse cx="940.2" cy="657.1" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="841.8" cy="584.6" r="13" fill="url(#g-glow)" /><ellipse cx="841.8" cy="584.6" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="883.5" cy="592" r="13" fill="url(#g-glow)" /><ellipse cx="883.5" cy="592" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="924.7" cy="587.3" r="13" fill="url(#g-glow)" /><ellipse cx="924.7" cy="587.3" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="855.1" cy="514.8" r="13" fill="url(#g-glow)" /><ellipse cx="855.1" cy="514.8" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="883.5" cy="520" r="13" fill="url(#g-glow)" /><ellipse cx="883.5" cy="520" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="911.5" cy="517.2" r="13" fill="url(#g-glow)" /><ellipse cx="911.5" cy="517.2" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="870.4" cy="447.6" r="13" fill="url(#g-glow)" /><ellipse cx="870.4" cy="447.6" rx="3.2" ry="4.4" fill="#FFE7A8" /></g><g class="bulb"><circle cx="897.6" cy="448.5" r="13" fill="url(#g-glow)" /><ellipse cx="897.6" cy="448.5" rx="3.2" ry="4.4" fill="#FFE7A8" /></g></g>
+                  <rect x="848" y="607.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="850" cy="618" r="7.5" fill="#b50034" /><circle cx="847.6" cy="615.4" r="2" fill="#fff" opacity=".45" /><rect x="904" y="551.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="906" cy="562" r="7.5" fill="#b50034" /><circle cx="903.6" cy="559.4" r="2" fill="#fff" opacity=".45" /><rect x="865" y="479.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="867" cy="490" r="7.5" fill="#b50034" /><circle cx="864.6" cy="487.4" r="2" fill="#fff" opacity=".45" /><rect x="895" y="414.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="897" cy="424" r="6.5" fill="#b50034" /><circle cx="894.6" cy="421.4" r="2" fill="#fff" opacity=".45" /><rect x="920" y="623.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="922" cy="634" r="7.5" fill="#E9B949" /><circle cx="919.6" cy="631.4" r="2" fill="#fff" opacity=".45" /><rect x="856" y="541.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="858" cy="552" r="7.5" fill="#E9B949" /><circle cx="855.6" cy="549.4" r="2" fill="#fff" opacity=".45" /><rect x="901" y="474.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="903" cy="484" r="6.5" fill="#E9B949" /><circle cx="900.6" cy="481.4" r="2" fill="#fff" opacity=".45" /><rect x="834" y="650.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="836" cy="660" r="6.5" fill="#FBF7EE" /><circle cx="833.6" cy="657.4" r="2" fill="#fff" opacity=".45" /><rect x="884" y="641.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="886" cy="652" r="7.5" fill="#FBF7EE" /><circle cx="883.6" cy="649.4" r="2" fill="#fff" opacity=".45" /><rect x="929" y="586.5" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="931" cy="596" r="6.5" fill="#FBF7EE" /><circle cx="928.6" cy="593.4" r="2" fill="#fff" opacity=".45" /><rect x="871" y="387" width="4" height="4" rx="1" fill="#C9A24A" /><circle cx="873" cy="396" r="6" fill="#FBF7EE" /><circle cx="870.6" cy="393.4" r="2" fill="#fff" opacity=".45" />
+                  <path d="M884 299L889.7 314.2L905.9 314.9L893.2 325L897.5 340.6L884 331.7L870.5 340.6L874.8 325L862.1 314.9L878.3 314.2Z" fill="#F0BE48" />
+                  <path d="M884 299L889.7 314.2L905.9 314.9L893.2 325L884 322Z" fill="#F8D986" />
+                  <!-- Geschenke -->
+                  <rect x="790" y="696" width="52" height="46" fill="#b50034" /><rect x="822.2" y="696" width="19.8" height="46" fill="#000" opacity=".07" /><rect x="812" y="696" width="8" height="46" fill="#F2CE7A" /><rect x="787" y="687" width="58" height="10" rx="1.5" fill="#9c0a31" /><rect x="812" y="687" width="8" height="10" fill="#F2CE7A" /><path d="M816 687c-4-10-17-13-18-5 0 6 10 7 18 5zM816 687c4-10 17-13 18-5 0 6-10 7-18 5z" fill="#F2CE7A" /><circle cx="816" cy="686" r="3.4" fill="#F2CE7A" /><circle cx="816" cy="686" r="3.4" fill="#000" opacity=".12" />
+                  <rect x="922" y="708" width="48" height="34" fill="#F3EDE0" /><rect x="951.8" y="708" width="18.2" height="34" fill="#000" opacity=".07" /><rect x="942" y="708" width="8" height="34" fill="#56826A" /><rect x="919" y="699" width="54" height="10" rx="1.5" fill="#E3DACB" /><rect x="942" y="699" width="8" height="10" fill="#56826A" /><path d="M946 699c-4-10-17-13-18-5 0 6 10 7 18 5zM946 699c4-10 17-13 18-5 0 6-10 7-18 5z" fill="#56826A" /><circle cx="946" cy="698" r="3.4" fill="#56826A" /><circle cx="946" cy="698" r="3.4" fill="#000" opacity=".12" />
+                  <rect x="838" y="718" width="36" height="24" fill="#56826A" /><rect x="860.3" y="718" width="13.7" height="24" fill="#000" opacity=".07" /><rect x="852" y="718" width="8" height="24" fill="#b50034" /><rect x="835" y="709" width="42" height="10" rx="1.5" fill="#487259" /><rect x="852" y="709" width="8" height="10" fill="#b50034" />
+                </g>
+
+                <!-- ===== Papiersterne an der Decke ===== -->
+                <g id="papiersterne">
+                  <path d="M872 0V105" stroke="#8A8479" stroke-width="1.5" />
+                  <polygon points="872,105 877.4,119 891.1,112.9 885,126.6 899,132 885,137.4 891.1,151.1 877.4,145 872,159 866.6,145 852.9,151.1 859,137.4 845,132 859,126.6 852.9,112.9 866.6,119" fill="#b50034" />
+                  <path d="M872 132L872 105L877.4 119ZM872 132L891.1 112.9L885 126.6ZM872 132L899 132L885 137.4ZM872 132L891.1 151.1L877.4 145ZM872 132L872 159L866.6 145ZM872 132L852.9 151.1L859 137.4ZM872 132L845 132L859 126.6ZM872 132L852.9 112.9L866.6 119Z" fill="rgba(255,255,255,.2)" />
+                  <path d="M928 0V194" stroke="#8A8479" stroke-width="1.5" />
+                  <polygon points="931.8,194.4 933.7,205.3 944.6,202.8 938.2,211.9 947.6,217.8 936.7,219.7 939.2,230.6 930.1,224.2 924.2,233.6 922.3,222.7 911.4,225.2 917.8,216.1 908.4,210.2 919.3,208.3 916.8,197.4 925.9,203.8" fill="#FBF7EE" stroke="#E3DACB" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M928 214L931.8 194.4L933.7 205.3ZM928 214L944.6 202.8L938.2 211.9ZM928 214L947.6 217.8L936.7 219.7ZM928 214L939.2 230.6L930.1 224.2ZM928 214L924.2 233.6L922.3 222.7ZM928 214L911.4 225.2L917.8 216.1ZM928 214L908.4 210.2L919.3 208.3ZM928 214L916.8 197.4L925.9 203.8Z" fill="rgba(31,35,39,.07)" />
+                  <path d="M957 0V83" stroke="#8A8479" stroke-width="1.5" />
+                  <polygon points="958.3,83.1 960.6,91.1 968.5,88.4 964.4,95.7 971.9,99.3 963.9,101.6 966.6,109.5 959.3,105.4 955.7,112.9 953.4,104.9 945.5,107.6 949.6,100.3 942.1,96.7 950.1,94.4 947.4,86.5 954.7,90.6" fill="#E9B949" />
+                  <path d="M957 98L958.3 83.1L960.6 91.1ZM957 98L968.5 88.4L964.4 95.7ZM957 98L971.9 99.3L963.9 101.6ZM957 98L966.6 109.5L959.3 105.4ZM957 98L955.7 112.9L953.4 104.9ZM957 98L945.5 107.6L949.6 100.3ZM957 98L942.1 96.7L950.1 94.4ZM957 98L947.4 86.5L954.7 90.6Z" fill="rgba(255,255,255,.28)" />
+                </g>
+
                 <!-- ===== Haengelampe ===== -->
                 <path d="M1180 0V66" stroke="#474E55" stroke-width="3" />
                 <path d="M1148 106c0-27 15-44 32-44s32 17 32 44z" fill="#474E55" />
                 <ellipse cx="1180" cy="106" rx="32" ry="4.5" fill="#2B3035" />
+
+                <!-- ===== Tannengirlande mit Lichtern und Schleifen ===== -->
+                <g id="girlande">
+                  <path d="M1000 34Q1100 92 1200 34Q1300 92 1400 34Q1500 92 1600 34" fill="none" stroke="#2F5D46" stroke-width="15" stroke-linecap="round" />
+                  <path d="M1000 34Q1100 92 1200 34Q1300 92 1400 34Q1500 92 1600 34" fill="none" stroke="#3F7A5A" stroke-width="15" stroke-dasharray="5 11" />
+                  <path d="M1000 34Q1100 92 1200 34Q1300 92 1400 34Q1500 92 1600 34" fill="none" stroke="#244B38" stroke-width="5" stroke-dasharray="3 13" stroke-dashoffset="7" />
+                  <g><g class="bulb"><circle cx="1036" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1036" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1068" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1068" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1100" cy="72" r="15" fill="url(#g-glow)" /><ellipse cx="1100" cy="72" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1132" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1132" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1164" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1164" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1236" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1236" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1268" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1268" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1300" cy="72" r="15" fill="url(#g-glow)" /><ellipse cx="1300" cy="72" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1332" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1332" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1364" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1364" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1436" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1436" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1468" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1468" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1500" cy="72" r="15" fill="url(#g-glow)" /><ellipse cx="1500" cy="72" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1532" cy="69" r="15" fill="url(#g-glow)" /><ellipse cx="1532" cy="69" rx="3.6" ry="5" fill="#FFE7A8" /></g><g class="bulb"><circle cx="1564" cy="60.1" r="15" fill="url(#g-glow)" /><ellipse cx="1564" cy="60.1" rx="3.6" ry="5" fill="#FFE7A8" /></g></g>
+                  <path d="M1000 34l-11 24 7-4 3 8 5-26zM1000 34l11 24-7-4-3 8-5-26z" fill="#8a0026" /><path d="M1000 34c-6-14-25-17-27-5-1 10 14 11 27 5zM1000 34c6-14 25-17 27-5 1 10-14 11-27 5z" fill="#b50034" /><circle cx="1000" cy="34" r="5" fill="#8a0026" /><path d="M1200 34l-11 24 7-4 3 8 5-26zM1200 34l11 24-7-4-3 8-5-26z" fill="#8a0026" /><path d="M1200 34c-6-14-25-17-27-5-1 10 14 11 27 5zM1200 34c6-14 25-17 27-5 1 10-14 11-27 5z" fill="#b50034" /><circle cx="1200" cy="34" r="5" fill="#8a0026" /><path d="M1400 34l-11 24 7-4 3 8 5-26zM1400 34l11 24-7-4-3 8-5-26z" fill="#8a0026" /><path d="M1400 34c-6-14-25-17-27-5-1 10 14 11 27 5zM1400 34c6-14 25-17 27-5 1 10-14 11-27 5z" fill="#b50034" /><circle cx="1400" cy="34" r="5" fill="#8a0026" />
+                </g>
 
                 <!-- ===== Pinnwand ===== -->
                 <g id="pinnwand">
@@ -837,12 +971,12 @@
                 <!-- ===== Spur: Dankeskarte am Monitor ===== -->
                 <g id="spur-karte">
                   <g transform="rotate(6 1296 486)">
-                    <rect x="1264" y="465" width="66" height="48" rx="2" fill="#000" opacity=".18" />
-                    <rect x="1262" y="462" width="66" height="48" rx="2" fill="#FBF7EE" stroke="#E3DACB" stroke-width="1.2" />
+                    <rect x="1264" y="465" width="76" height="48" rx="2" fill="#000" opacity=".18" />
+                    <rect x="1262" y="462" width="76" height="48" rx="2" fill="#FBF7EE" stroke="#E3DACB" stroke-width="1.2" />
                     <path d="M1278 492c-9.5-6.4-12.6-11.6-9.4-15.8 3-3.4 7.4-2.4 9.4 1.8 2-4.2 6.4-5.2 9.4-1.8 3.2 4.2.1 9.4-9.4 15.8z" fill="#b50034" />
-                    <text x="1292" y="484" font-size="12.5" font-style="italic" fill="#5E6663">Danke!</text>
+                    <text x="1292" y="484" font-size="12.5" font-style="italic" fill="#5E6663" textLength="38" lengthAdjust="spacingAndGlyphs">Danke!</text>
                     <path d="M1292 493h26M1292 500h16" stroke="#C9C2B5" stroke-width="2" stroke-linecap="round" />
-                    <rect x="1284" y="455" width="22" height="11" fill="#D9CFBD" opacity=".92" />
+                    <rect x="1289" y="455" width="22" height="11" fill="#D9CFBD" opacity=".92" />
                   </g>
                 </g>
 
