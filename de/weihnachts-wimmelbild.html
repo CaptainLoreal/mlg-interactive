@@ -905,7 +905,7 @@
         <span class="card__badge" aria-hidden="true"></span>
         <p class="card__eyebrow" id="card-eyebrow">Spur 1 von 3</p>
         <p class="card__q" id="card-q"></p>
-        <button type="button" class="card__btn" id="card-btn">Weiter suchen</button>
+        <button type="button" class="card__btn" id="card-btn">weiter suchen</button>
       </div>
     </div>
   </dialog>
@@ -1016,7 +1016,7 @@
           cardEyebrow.textContent = 'Spur ' + order[id] + ' von ' + TOTAL;
           cardPic.setAttribute('viewBox', spot.getAttribute('data-view'));
           cardPic.setAttribute('preserveAspectRatio', (spot.getAttribute('data-align') || 'xMidYMid') + ' meet');
-          cardBtn.textContent = Object.keys(marked).length >= TOTAL ? 'Weiter' : 'Weiter suchen';
+          cardBtn.textContent = Object.keys(marked).length >= TOTAL ? 'weiter' : 'weiter suchen';
           clearTimeout(hintTimer);
           busy = true;
           setTimeout(function () { busy = false; showFrom(card, spot); }, first && !reduce ? 420 : 0);
