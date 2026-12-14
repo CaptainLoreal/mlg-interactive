@@ -79,13 +79,13 @@ rep(desc, "Flat illustration of an empty office in winter light. On the left a s
     "whiteboard, in front of it an office chair with a red scarf.")
 rep('textLength="38" lengthAdjust="spacingAndGlyphs">Danke!</text>',
     'textLength="40" lengthAdjust="spacingAndGlyphs">Thanks!</text>')
-rep('>Sparring mit MLG durchgeführt</text>', '>Sparring with MLG completed</text>')
+rep('>Sparring mit MLG durchgeführt</text>', '>Sparring session with MLG</text>')
 # '#vorfreude' stays German on purpose (user decision 2026-12-14).
 
 # ---- hidden spots
-for de, en in (("Wandkalender 2027 mit einem markierten Tag", "Wall calendar 2027 with a marked day"),
+for de, en in (("Wandkalender 2027 mit einem markierten Tag", "2027 wall calendar with one day circled"),
                ("Dankeskarte am Monitor", "Thank-you card on the monitor"),
-               ("Whiteboard voller abgehakter Punkte", "Whiteboard full of ticked-off items")):
+               ("Whiteboard voller abgehakter Punkte", "Whiteboard with everything checked off")):
     rep(f'data-name="{de}"', f'data-name="{en}"')
     rep(f'aria-label="Versteckte Spur: {de}"', f'aria-label="Hidden clue: {en}"')
 
@@ -93,24 +93,24 @@ for de, en in (("Wandkalender 2027 mit einem markierten Tag", "Wall calendar 202
 rep('<span>Drei Spuren.</span> <span>Drei gute Fragen.</span> <span>Drei gute Antworten.</span>',
     '<span>Three clues.</span> <span>Three good questions.</span> <span>Three good answers.</span>', 2)
 rep('>Vielen Dank für die vertrauensvolle Zusammenarbeit in 2026&nbsp;',
-    '>Thank you for your trust and our work together in 2026&nbsp;', 2)
+    '>Thank you for your trust and for working with us in 2026&nbsp;', 2)
 rep('>Wir wünschen dir von ganzem Herzen frohe Feiertage und ein 2027 voller Neugier und persönlicher Entdeckungen.<',
     '>From the bottom of our hearts, we wish you happy holidays and a 2027 full of curiosity and personal discoveries.<', 2)
-rep('>Dein Team der Munich&nbsp;Leadership&nbsp;Group<', '>Your team at Munich&nbsp;Leadership&nbsp;Group<')
-rep('>Dein Team der</span>', '>Your team at</span>')
+rep('>Dein Team der Munich&nbsp;Leadership&nbsp;Group<', '>All of us at Munich&nbsp;Leadership&nbsp;Group<')
+rep('>Dein Team der</span>', '>All of us at</span>')
 
 # ---- question list
-rep('>Alle drei Fragen ohne Suchen anzeigen<', '>Show all three questions without searching<')
-rep('>Das Whiteboard voller abgehakter Punkte<', '>The whiteboard full of ticked-off items<')
+rep('>Alle drei Fragen ohne Suchen anzeigen<', '>Skip the game and show all three questions<')
+rep('>Das Whiteboard voller abgehakter Punkte<', '>The whiteboard with everything checked off<')
 rep('>Die Dankeskarte am Monitor<', '>The thank-you card on the monitor<')
-rep('>Der Kalender 2027 mit einem markierten Tag<', '>The 2027 calendar with a marked day<')
+rep('>Der Kalender 2027 mit einem markierten Tag<', '>The 2027 calendar with one day circled<')
 rep('>Was hast du 2026 geschafft, auf das du stolz bist?<', '>What did you achieve in 2026 that you are proud of?<')
-rep('>Wem verdankst du 2026 etwas, und weiß die Person das?<', '>Who do you have to thank for something in 2026, and do they know it?<')
+rep('>Wem verdankst du 2026 etwas, und weiß die Person das?<', '>Who made a difference for you in 2026, and do they know it?<')
 rep('>Worauf freust du dich im neuen Jahr am meisten?<', '>What are you looking forward to most in the new year?<')
 
 # ---- footer
-rep('>Impressum</a>', '>Legal notice</a>')
-rep('>Datenschutz</a>', '>Privacy</a>')
+rep('>Impressum</a>', '>Disclaimer</a>')
+rep('>Datenschutz</a>', '>Privacy Policy</a>')
 
 # ---- cards
 rep('id="card-eyebrow">Spur 1 von 3<', 'id="card-eyebrow">Clue 1 of 3<')
@@ -124,7 +124,7 @@ rep("'Spur ' + order[id] + ' von ' + TOTAL", "'Clue ' + order[id] + ' of ' + TOT
 rep("? 'weiter' : 'weiter suchen'", "? 'continue' : 'keep looking'")
 rep("'Gefunden: ' + spot.getAttribute('data-name') + '. Frage noch einmal lesen'",
     "'Found: ' + spot.getAttribute('data-name') + '. Read the question again'")
-rep("'Die drei Fragen zum Merken'", "'The three questions to remember'")
+rep("'Die drei Fragen zum Merken'", "'The three questions to keep in mind'")
 
 # Anything German left in visible text?
 body = re.sub(r"<!--.*?-->", "", s[s.index("<body"):], flags=re.S)
