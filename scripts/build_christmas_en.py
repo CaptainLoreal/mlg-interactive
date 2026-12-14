@@ -100,7 +100,7 @@ rep('>Dein Team der Munich&nbsp;Leadership&nbsp;Group<', '>All of us at Munich&n
 rep('>Dein Team der</span>', '>All of us at</span>')
 
 # ---- question list
-rep('>Alle drei Fragen ohne Suchen anzeigen<', '>Skip the game and show all three questions<')
+rep('>Spiel überspringen und alle drei Fragen anzeigen<', '>Skip the game and show all three questions<')
 rep('>Das Whiteboard voller abgehakter Punkte<', '>The whiteboard with everything checked off<')
 rep('>Die Dankeskarte am Monitor<', '>The thank-you card on the monitor<')
 rep('>Der Kalender 2027 mit einem markierten Tag<', '>The 2027 calendar with one day circled<')
