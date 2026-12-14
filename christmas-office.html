@@ -358,7 +358,9 @@
     .card--final .card__body { flex: none; }
     .card--final .card__body { text-align: center; }
     .card--final .card__sign, .card--final .card__actions { justify-content: center; }
-    .card--final .card__sign { flex-direction: column; gap: 6px; }
+    .card--final .card__sign { display: block; }
+    .card__brand { white-space: nowrap; }
+    .card--final .card__mark { display: inline-block; width: 19px; margin-left: 7px; vertical-align: -1px; }
     .card__pic svg { display: block; width: 100%; height: 100%; }
     .card__pic text { font-family: "Helvetica", Arial, sans-serif; }
 
@@ -1158,7 +1160,7 @@
         <p class="card__q triade" id="final-q"><span>Three clues.</span> <span>Three good questions.</span> <span>Three good answers.</span></p>
         <p class="card__text">Thank you for your trust and our work together in 2026&nbsp;<svg class="herz" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.6 12.1a5 5 0 0 1 7.07-7.07L12 6.36l1.33-1.33a5 5 0 0 1 7.07 7.07z"/></svg></p>
         <p class="card__text">From the bottom of our hearts, we wish you happy holidays and a 2027 full of curiosity and personal discoveries.</p>
-        <p class="card__sign"><img class="card__mark" src="assets/mark.svg" alt="" width="90" height="87" /><span>Your team at Munich&nbsp;Leadership&nbsp;Group</span></p>
+        <p class="card__sign"><span>Your team at</span> <span class="card__brand">Munich&nbsp;Leadership&nbsp;Group<img class="card__mark" src="assets/mark.svg" alt="" width="90" height="87" /></span></p>
         <div class="card__actions">
           <button type="button" class="card__btn" id="final-btn"><span class="card__lbl">Back to the office</span></button>
           <a class="card__btn card__btn--ghost" href="./"><span class="card__lbl">Our website</span></a>

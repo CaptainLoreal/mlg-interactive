@@ -96,7 +96,8 @@ rep('>Vielen Dank für die vertrauensvolle Zusammenarbeit in 2026&nbsp;',
     '>Thank you for your trust and our work together in 2026&nbsp;', 2)
 rep('>Wir wünschen dir von ganzem Herzen frohe Feiertage und ein 2027 voller Neugier und persönlicher Entdeckungen.<',
     '>From the bottom of our hearts, we wish you happy holidays and a 2027 full of curiosity and personal discoveries.<', 2)
-rep('>Dein Team der Munich&nbsp;Leadership&nbsp;Group<', '>Your team at Munich&nbsp;Leadership&nbsp;Group<', 2)
+rep('>Dein Team der Munich&nbsp;Leadership&nbsp;Group<', '>Your team at Munich&nbsp;Leadership&nbsp;Group<')
+rep('>Dein Team der</span>', '>Your team at</span>')
 
 # ---- question list
 rep('>Alle drei Fragen ohne Suchen anzeigen<', '>Show all three questions without searching<')
