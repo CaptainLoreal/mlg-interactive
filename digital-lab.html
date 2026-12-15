@@ -93,6 +93,18 @@
     .dl-video__poster { width: 100%; height: 100%; object-fit: cover; opacity: 0.34; }
     .dl-video__overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
     .dl-video__label { font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+    /* Live video: a link to YouTube that the script at the end of the page
+       swaps for the player on click. Nothing is requested from YouTube
+       before that click. Without JavaScript the link simply opens YouTube. */
+    a.dl-video { text-decoration: none; }
+    a.dl-video .dl-video__poster { opacity: 0.34; transition: opacity 200ms; }
+    a.dl-video:hover .dl-video__poster { opacity: 0.45; }
+    a.dl-video:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    a.dl-video .dl-video__label { color: #fff; }
+    .dl-video__play { width: clamp(52px, 7vw, 68px); height: clamp(52px, 7vw, 68px); border-radius: 50%; background: var(--mlg-red); display: grid; place-items: center; }
+    .dl-video__play svg { margin-left: 3px; }
+    .dl-video__note { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.88); text-align: center; padding: 0 16px; }
+    .dl-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
     /* Feature rows — same grid as the Learning Platform page */
     .dl-feature { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: clamp(14px, 3vw, 36px); padding: clamp(18px, 3vh, 26px) 0; border-top: 1px solid rgba(255,255,255,0.12); align-items: start; }
@@ -252,16 +264,16 @@
           <span class="dl-status dl-status--wip">Work in progress</span>
           <h2 class="dl-project__title">Evaluation Suite</h2>
           <p class="dl-project__lead">Development that cannot be measured cannot be defended. Our evaluation suite tracks exactly those indicators that make learning significant: from the first feedback after each module, the impact on personal behavior, to what has really changed after the journey.</p>
-        <!-- Video slot. To activate, replace this whole div with:
-             <video class="dl-video" controls preload="none" poster="assets/photos/talent-2.webp">
-               <source src="assets/video/NAME.mp4" type="video/mp4" />
-             </video> -->
-        <div class="dl-video">
+        <a class="dl-video" href="https://youtu.be/oHJc37QXVOA" target="_blank" rel="noopener" data-yt="oHJc37QXVOA" data-title="Evaluation Suite walkthrough">
           <img class="dl-video__poster" decoding="async" loading="lazy" src="assets/photos/talent-2.webp" alt="Participants working through an assessment" />
           <span class="dl-video__overlay">
-            <span class="dl-video__label">Video coming soon</span>
+            <span class="dl-video__play">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="dl-video__label">Watch video (in German)</span>
+            <span class="dl-video__note">Clicking loads the video from YouTube and sends data to Google.</span>
           </span>
-        </div>
+        </a>
         <div class="dl-feature">
           <h3 class="dl-feature__name">Before and after</h3>
           <p class="dl-feature__desc">A baseline at the start, the same dimensions measured again at the end.</p>
@@ -387,6 +399,26 @@
       </footer>
     </div>
   </main>
+  <script>
+    /* Click-to-load YouTube player (see .dl-video CSS). */
+    document.querySelectorAll('a.dl-video[data-yt]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let "open in new tab" work
+        e.preventDefault();
+        var box = document.createElement('div');
+        box.className = 'dl-video';
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+        f.title = a.dataset.title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.appendChild(f);
+        a.replaceWith(box);
+        f.focus();
+      });
+    });
+  </script>
   <script src="subnav.min.js?v=254"></script>
 </body>
 </html>
