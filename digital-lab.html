@@ -151,9 +151,7 @@
                  border-radius: 999px; line-height: 1; padding: calc(5.5px + var(--cap-shift)) 12px calc(5.5px - var(--cap-shift)); color: #fff;
                  font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
                  margin: 0 0 14px; }
-    /* Two states only: Available (filled, above) and Work in progress
-       (outlined, same size, so the two read as a pair). */
-    .dl-status--wip { background: transparent; border-color: rgba(255,255,255,0.55); }
+    /* Two states only, both red: Available and Work in progress. */
 
     /* CTA */
     .dl-cta { text-align: center; padding: clamp(28px, 5vh, 56px) 0 0; max-width: 760px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.12); }
@@ -301,7 +299,7 @@
         <!-- DRAFT COPY: no source material for this product exists in the repo yet. -->
         <section class="dl-project">
           <p class="dl-project__num">03</p>
-          <span class="dl-status dl-status--wip">Work in progress</span>
+          <span class="dl-status">Work in progress</span>
           <h2 class="dl-project__title">MLG Virtual Coach</h2>
           <p class="dl-project__lead">A coach is most valuable in the moment a decision is being made, rarely in the moment a session happens to be scheduled. MLG Virtual Coach combines the entire MLG wisdom with the content of the Learning Journey, exactly when you need it.</p>
         <!-- Video slot. To activate, replace this whole div with:
