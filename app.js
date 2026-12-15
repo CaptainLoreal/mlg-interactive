@@ -783,37 +783,17 @@
 
   var LABS_ICON = '<svg class="labs-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5v12a3 3 0 006 0V4.5"/><path d="M7.5 4.5h9"/><path d="M9 13.5h6"/></svg>';
 
-  // Digital Lab — unlisted preview, deliberately not part of the public nav.
-  //
-  // Scoped to the browsing session: /?labs=on sets a session-storage flag, so the
-  // button survives navigation from page to page but is gone as soon as the tab
-  // is closed. localStorage was wrong here — it parked the entry in the nav of
-  // the normal site indefinitely for anyone who had ever opened the preview
-  // link, which is exactly what this is meant to avoid. The migration line below
-  // also clears that stale key, so a browser still carrying it heals itself on
-  // the next page load rather than needing /?labs=off.
-  //
-  // /?labs=off clears the session flag immediately. The page itself stays
-  // reachable by direct link either way — this governs the button, nothing else.
+  // Digital Lab — public since 2026-12-15 (before that a ?labs=on preview).
   // Mirrored in subnav.js, which builds the same nav on the subpages.
-  //
-  // Obscurity, not access control — anyone reading this file can turn it on.
-  const LABS = (function () {
-    try { localStorage.removeItem('mlgLabs'); } catch (e) {}   // migration, see above
-    try {
-      const q = new URLSearchParams(location.search).get('labs');
-      if (q === 'off') { sessionStorage.removeItem('mlgLabs'); return false; }
-      if (q === 'on')  { sessionStorage.setItem('mlgLabs', '1'); return true; }
-      return sessionStorage.getItem('mlgLabs') === '1';
-    } catch (e) { return false; }
-  })();
+  const LABS = true;
+  try { sessionStorage.removeItem('mlgLabs'); localStorage.removeItem('mlgLabs'); } catch (e) {}   // old preview flags
 
   if (LABS) {
     NAV_ORDER.push('Digital Lab');
     PAGE_LINKS['Digital Lab'] = 'digital-lab.html';
     NAV_DE['Digital Lab'] = 'Digital Lab';   // brand term, same in both languages
 
-    /* Digital Lab sits in the nav as a filled pill rather than a text link, so it reads as the extra it is. Injected from here instead of styles.css: the button only exists in preview mode, and adding it to the shared sheet would mean re-versioning styles.min.css across every page for a rule almost no visitor ever matches. Appended to <head> after the stylesheet link, so it wins the equal-specificity tie against .slide-nav__btn.is-active, whose red underline would otherwise sit under a red pill. Padding is 5.5/4.5 rather than 5/5: the label is uppercase, so its glyphs end at the baseline and leave the descender space of the centred line box empty below them. Measured on the rendered button, the ink sat 6.37px from the top and 7.50px from the bottom; half a pixel down evens that out without changing the 22px height. */
+    /* Digital Lab sits in the nav as a filled pill rather than a text link, so it reads as the extra it is. Injected from here instead of styles.css: it started as a preview-only button and is kept next to the nav code that builds it. Appended to <head> after the stylesheet link, so it wins the equal-specificity tie against .slide-nav__btn.is-active, whose red underline would otherwise sit under a red pill. Padding is 5.5/4.5 rather than 5/5: the label is uppercase, so its glyphs end at the baseline and leave the descender space of the centred line box empty below them. Measured on the rendered button, the ink sat 6.37px from the top and 7.50px from the bottom; half a pixel down evens that out without changing the 22px height. */
     const labsCss = document.createElement('style');
      labsCss.textContent = '.slide-nav__btn--labs{background:var(--mlg-red);color:#fff;border:0;border-radius:999px;padding:calc(5px + var(--cap-shift)) 12px calc(5px - var(--cap-shift));gap:5px;line-height:1;transition:background 200ms}.slide-nav__btn--labs>span{margin-right:-0.12em}.slide-nav__btn--labs:hover,.slide-nav__btn--labs.is-active{background:var(--mlg-red-deep);color:#fff}.labs-icon{flex-shrink:0}.slide-nav__btn--labs .labs-icon{position:relative;top:calc(-1 * var(--cap-shift))}.mobile-nav__item--labs{color:var(--mlg-red);display:flex;align-items:center;gap:9px}.mobile-nav__item--labs.is-active{color:var(--mlg-red-deep)}.mobile-nav__item--labs .labs-icon{width:17px;height:17px}';
     document.head.appendChild(labsCss);

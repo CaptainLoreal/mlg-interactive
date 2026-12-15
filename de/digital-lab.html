@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <script>(function(){var d=document.documentElement,T=matchMedia('(pointer:coarse)').matches||innerWidth<=640,w=-1;function s(){if(T&&innerWidth===w)return;w=innerWidth;d.style.setProperty('--vh',innerHeight/100+'px')}s();addEventListener('resize',s,{passive:true});addEventListener('orientationchange',function(){w=-1;setTimeout(s,120)})})()</script>
   <meta name="theme-color" content="#000" />
-  <!-- Unlisted preview. Reachable only by direct link; the nav entry that
-       points here appears only after a visit to /?labs=on. Kept out of the
-       sitemap and out of the index until this is rolled out for real. -->
-  <meta name="robots" content="noindex,nofollow" />
+  <script>/* noindex the GitHub Pages preview mirror only */if(location.hostname.endsWith(".github.io")){document.write('<meta name="robots" content="noindex,nofollow">')}</script>
+  <link rel="canonical" href="https://www.munichleadership.com/de/digital-lab.html" />
+  <link rel="alternate" hreflang="en" href="https://www.munichleadership.com/digital-lab.html" />
+  <link rel="alternate" hreflang="de" href="https://www.munichleadership.com/de/digital-lab.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.munichleadership.com/digital-lab.html" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Munich Leadership Group" />
+  <meta property="og:title" content="Digital Lab — Munich Leadership Group" />
+  <meta property="og:description" content="Digital Lab — die Produkte, die die Munich Leadership Group rund um ihre Arbeit entwickelt." />
+  <meta property="og:url" content="https://www.munichleadership.com/de/digital-lab.html" />
+  <meta property="og:image" content="https://www.munichleadership.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="description" content="Digital Lab &mdash; die Produkte, die die Munich Leadership Group rund um ihre Arbeit entwickelt." />
   <title>Digital Lab &mdash; Munich Leadership Group</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
@@ -130,6 +141,9 @@
                  border-radius: 999px; line-height: 1; padding: calc(5.5px + var(--cap-shift)) 12px calc(5.5px - var(--cap-shift)); color: #fff;
                  font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
                  margin: 0 0 14px; }
+    /* Two states only: Available (filled, above) and Work in progress
+       (outlined, same size, so the two read as a pair). */
+    .dl-status--wip { background: transparent; border-color: rgba(255,255,255,0.55); }
 
     /* CTA */
     .dl-cta { text-align: center; padding: clamp(28px, 5vh, 56px) 0 0; max-width: 760px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.12); }
@@ -196,7 +210,7 @@
 
         <section class="dl-project">
           <p class="dl-project__num">01</p>
-          <span class="dl-status">Fertig</span>
+          <span class="dl-status">Verfügbar</span>
           <h2 class="dl-project__title">MLG Learning Platform</h2>
           <p class="dl-project__lead">Der digitale Begleiter zu jedem Programm, das wir durchführen, in Präsenz, remote oder blended. Teilnehmende bereiten sich vor jedem Modul vor, vertiefen zwischen den Sitzungen und haben jedes Werkzeug und Material noch lange nach Programmende zur Hand.</p>
         <!-- Video slot. To activate, replace this whole div with:
@@ -209,7 +223,7 @@
             <span class="dl-video__play">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <span class="dl-video__label">Video folgt</span>
+            <span class="dl-video__label">Video folgt in Kürze</span>
           </span>
         </div>
         <div class="dl-feature">
@@ -240,7 +254,7 @@
         <!-- DRAFT COPY: no source material for this product exists in the repo yet. -->
         <section class="dl-project">
           <p class="dl-project__num">02</p>
-          <span class="dl-status">Konzept</span>
+          <span class="dl-status dl-status--wip">In Arbeit</span>
           <h2 class="dl-project__title">Evaluations</h2>
           <p class="dl-project__lead">Entwicklung, die sich nicht messen lässt, lässt sich nicht begründen. Unsere Evaluationswerkzeuge erfassen genau die Indikatoren, die Lernen bedeutsam machen: vom ersten Feedback nach jedem Modul über die Wirkung auf das persönliche Verhalten bis zu dem, was sich nach der Journey wirklich verändert hat.</p>
         <!-- Video slot. To activate, replace this whole div with:
@@ -253,7 +267,7 @@
             <span class="dl-video__play">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <span class="dl-video__label">Video folgt</span>
+            <span class="dl-video__label">Video folgt in Kürze</span>
           </span>
         </div>
         <div class="dl-feature">
@@ -283,7 +297,7 @@
         <!-- DRAFT COPY: no source material for this product exists in the repo yet. -->
         <section class="dl-project">
           <p class="dl-project__num">03</p>
-          <span class="dl-status">Konzept</span>
+          <span class="dl-status dl-status--wip">In Arbeit</span>
           <h2 class="dl-project__title">MLG Coach</h2>
           <p class="dl-project__lead">Ein Coach ist in dem Moment am wertvollsten, in dem eine Entscheidung fällt &mdash; selten in dem Moment, für den zufällig ein Termin steht. MLG Coach verbindet das gesamte MLG-Wissen mit den Inhalten der Learning Journey, genau dann, wenn Sie es brauchen.</p>
         <!-- Video slot. To activate, replace this whole div with:
@@ -296,7 +310,7 @@
             <span class="dl-video__play">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <span class="dl-video__label">Video folgt</span>
+            <span class="dl-video__label">Video folgt in Kürze</span>
           </span>
         </div>
         <div class="dl-feature">
@@ -339,7 +353,7 @@
             <span class="dl-video__play">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <span class="dl-video__label">Video folgt</span>
+            <span class="dl-video__label">Video folgt in Kürze</span>
           </span>
         </div>
         <div class="dl-drivers">
@@ -387,6 +401,6 @@
       </footer>
     </div>
   </main>
-  <script src="../subnav.min.js?v=253"></script>
+  <script src="../subnav.min.js?v=254"></script>
 </body>
 </html>
