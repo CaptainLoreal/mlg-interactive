@@ -101,9 +101,17 @@
     a.dl-video:hover .dl-video__poster { opacity: 0.45; }
     a.dl-video:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     a.dl-video .dl-video__label { color: #fff; }
-    .dl-video__play { width: clamp(52px, 7vw, 68px); height: clamp(52px, 7vw, 68px); border-radius: 50%; background: var(--mlg-red); display: grid; place-items: center; }
-    .dl-video__play svg { margin-left: 3px; }
-    .dl-video__note { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.88); text-align: center; padding: 0 16px; }
+    /* One drawing for disc and triangle, at whole-pixel sizes, so both stay
+       sharp and aligned. Disc sits in the exact centre of the picture. */
+    .dl-video__play { position: absolute; top: calc(50% - 34px); left: calc(50% - 34px); width: 68px; height: 68px; display: block; transition: transform 200ms; }
+    a.dl-video:hover .dl-video__play { transform: scale(1.06); }
+    a.dl-video .dl-video__label { position: absolute; top: calc(50% + 50px); left: 0; right: 0; text-align: center; text-indent: 0.18em; }
+    @media (max-width: 640px) {
+      .dl-video__play { top: calc(50% - 28px); left: calc(50% - 28px); width: 56px; height: 56px; }
+      a.dl-video .dl-video__label { top: calc(50% + 40px); }
+    }
+    .dl-video--noted { margin-bottom: 10px; }
+    .dl-video__note { font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.6); margin: 0 0 clamp(24px, 4vh, 34px); }
     .dl-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
     /* Feature rows — same grid as the Learning Platform page */
@@ -262,16 +270,14 @@
           <span class="dl-status">Verfügbar</span>
           <h2 class="dl-project__title">Evaluation Suite</h2>
           <p class="dl-project__lead">Entwicklung, die sich nicht messen lässt, lässt sich nicht begründen. Unsere Evaluationswerkzeuge erfassen genau die Indikatoren, die Lernen bedeutsam machen: vom ersten Feedback nach jedem Modul über die Wirkung auf das persönliche Verhalten bis zu dem, was sich nach der Journey wirklich verändert hat.</p>
-        <a class="dl-video" href="https://youtu.be/oHJc37QXVOA" target="_blank" rel="noopener" data-yt="oHJc37QXVOA" data-title="Evaluation Suite: Rundgang">
+        <a class="dl-video dl-video--noted" aria-describedby="yt-note" href="https://youtu.be/oHJc37QXVOA" target="_blank" rel="noopener" data-yt="oHJc37QXVOA" data-title="Evaluation Suite: Rundgang">
           <img class="dl-video__poster" decoding="async" loading="lazy" src="../assets/photos/talent-2.webp" alt="Teilnehmende bearbeiten ein Assessment" />
           <span class="dl-video__overlay">
-            <span class="dl-video__play">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            </span>
+            <svg class="dl-video__play" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="34" fill="#b50034"/><path d="M27.5 24.5v19L44.5 34z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
             <span class="dl-video__label">Video ansehen</span>
-            <span class="dl-video__note">Beim Klick wird das Video von YouTube geladen; dabei werden Daten an Google übertragen.</span>
           </span>
         </a>
+        <p class="dl-video__note" id="yt-note">Beim Klick wird das Video von YouTube geladen; dabei werden Daten an Google übertragen.</p>
         <div class="dl-feature">
           <h3 class="dl-feature__name">Vorher und nachher</h3>
           <p class="dl-feature__desc">Eine Ausgangsmessung zu Beginn, dieselben Dimensionen am Ende erneut erhoben.</p>
@@ -404,7 +410,7 @@
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let "open in new tab" work
         e.preventDefault();
         var box = document.createElement('div');
-        box.className = 'dl-video';
+        box.className = 'dl-video dl-video--noted';
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
         f.title = a.dataset.title;
@@ -412,6 +418,8 @@
         f.allowFullscreen = true;
         f.referrerPolicy = 'strict-origin-when-cross-origin';
         box.appendChild(f);
+        var note = document.getElementById(a.getAttribute('aria-describedby'));
+        if (note) note.style.visibility = 'hidden';   // served its purpose; keep the space so nothing jumps
         a.replaceWith(box);
         f.focus();
       });
