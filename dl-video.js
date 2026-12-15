@@ -67,7 +67,10 @@
     function toggle() { if (v.paused) v.play(); else v.pause(); }
     play.addEventListener('click', toggle);
     v.addEventListener('click', toggle);
-    v.addEventListener('play', function () { setIcon(play, 'pause', T.pause); });
+    v.addEventListener('play', function () {
+      setIcon(play, 'pause', T.pause);
+      document.querySelectorAll('.dl-player video').forEach(function (o) { if (o !== v) o.pause(); });   // one at a time
+    });
     v.addEventListener('pause', function () { setIcon(play, 'play', T.play); });
     v.addEventListener('timeupdate', paint);
     v.addEventListener('loadedmetadata', paint);
